@@ -14,27 +14,49 @@ from pathlib import Path
 
 import markdown
 
+READER = (Path(__file__).resolve().parent / "reader.js").read_text(encoding="utf-8")
+
 NOTES = Path(__file__).resolve().parent.parent / "notes"
 SITE = NOTES / "site"
 PUBLIC = NOTES.parent / "public"
 
 CSS = """
-:root { color-scheme: light dark; }
-body { font-family: "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.7;
-       max-width: 820px; margin: 0 auto; padding: 12px 14px 80px; font-size: 17px; }
-h1 { font-size: 1.5em; border-bottom: 2px solid #8884; padding-bottom: .2em; margin-top: 2em; }
-h2 { font-size: 1.28em; margin-top: 1.6em; } h3 { font-size: 1.12em; }
-img { max-width: 100%; height: auto; border: 1px solid #8886; border-radius: 4px; background: #fff; }
-.tablewrap { overflow-x: auto; margin: 1em 0; }
-table { border-collapse: collapse; font-size: .92em; }
-th, td { border: 1px solid #8887; padding: 6px 9px; vertical-align: top; }
-th { background: #8882; }
-blockquote { margin: 1em 0; padding: .1em 1em; border-left: 4px solid #4a90d9; background: #4a90d91a; }
-code { background: #8882; padding: 1px 4px; border-radius: 3px; }
-hr { border: 0; border-top: 1px solid #8886; margin: 2em 0; }
-.toc { background: #8881; border: 1px solid #8884; border-radius: 6px; padding: 8px 14px; margin: 1em 0; }
-.toc a, .home a { text-decoration: none; }
-.top { position: sticky; top: 0; background: Canvas; padding: 6px 0; border-bottom: 1px solid #8884; z-index: 5; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ff);
+       font-size: calc(18px * var(--scale, 1)); line-height: 1.9; }
+.wrap { max-width: 700px; margin: 0 auto; padding: 0 20px 140px; }
+.top { position: sticky; top: 0; z-index: 5; margin: 0 -20px; padding: 10px 20px; font-size: .8em;
+       background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px);
+       border-bottom: 1px solid var(--line); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.top a, .toc a, ul.home a { text-decoration: none; }
+h1 { font-size: 1.75em; line-height: 1.35; color: var(--accent); margin: 2.4em 0 .7em; padding-top: .9em;
+     border-top: 3px solid var(--accent); }
+.wrap > h1:first-of-type, .top + h1 { margin-top: .9em; border-top: 0; padding-top: 0; }
+h2 { font-size: 1.28em; line-height: 1.5; margin: 2.1em 0 .6em; padding-left: .65em; border-left: 4px solid var(--accent); }
+h3 { font-size: 1.1em; color: var(--accent); margin: 1.7em 0 .4em; }
+p { margin: 0 0 1.1em; }
+li { margin: .35em 0; }
+ul, ol { padding-left: 1.3em; }
+strong { font-weight: 700; }
+blockquote { margin: 1.4em 0; padding: .7em 1.1em; background: var(--card); border-left: 4px solid var(--accent);
+             border-radius: 0 10px 10px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin: .4em 0; }
+.tablewrap { overflow-x: auto; margin: 1.3em -4px; padding: 0 4px; }
+table { border-collapse: separate; border-spacing: 0; font-size: .86em; line-height: 1.6; min-width: 100%;
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { padding: 7px 11px; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--card); text-align: left; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr:nth-child(even) td { background: var(--shade); }
+code { background: var(--card); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+hr { border: 0; height: 1px; margin: 3em 0 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 1.2em 0 0; font-size: .92em; }
+.toc ol { margin: .4em 0; }
+ul.home { list-style: none; padding: 0; }
+ul.home li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+ul.home small { color: var(--muted); }
 """
 
 
@@ -52,8 +74,9 @@ def fix_links(html, up="../"):
 def page(title, body, toc=""):
     return (f'<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{title}</title><style>{CSS}</style></head><body>'
-            f'<div class="top"><a href="index.html">← सभी notes</a></div>{toc}{body}</body></html>')
+            f'<meta name="theme-color" content="#fbf8f1">'
+            f'<title>{title}</title><script>{READER}</script><style>{CSS}</style></head><body>'
+            f'<div class="wrap"><div class="top"><a href="index.html">← सभी notes</a></div>{toc}{body}</div></body></html>')
 
 
 def build(site=SITE, up="../"):
@@ -127,7 +150,7 @@ def build_public():
                 put(f, f"{folder}/{f.name}")
     shutil.rmtree(plain)
     shell = (Path(__file__).resolve().parent / "login_shell.html").read_text(encoding="utf-8")
-    (PUBLIC / "index.html").write_text(shell.replace("__SALT__", salt_hex).replace("__ITER__", str(iterations)),
+    (PUBLIC / "index.html").write_text(shell.replace("/*__READER__*/", READER).replace("__SALT__", salt_hex).replace("__ITER__", str(iterations)),
                                        encoding="utf-8")
     size = sum(f.stat().st_size for f in PUBLIC.rglob("*") if f.is_file()) / 1e6
     print(f"public/ ready (encrypted), {size:.0f} MB")
