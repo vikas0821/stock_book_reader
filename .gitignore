@@ -1,0 +1,11 @@
+# source books and generated/derived material stay on this laptop
+books/
+data/
+.venv/
+_plain/
+__pycache__/
+# book page images: never put these in git
+notes/charts/
+notes/pdf/
+notes/site/
+ruf.txt
