@@ -1526,3 +1526,140 @@ Options traders open interest और volume put/call आँकड़ों स�
 ## निष्कर्ष
 
 Volume analysis सभी वित्तीय markets (futures, options, stocks) में इस्तेमाल होता है। Open interest सिर्फ़ futures और options पर लागू है, पर चूँकि futures और options इतने स्टॉक-बाज़ार साधनों पर चलते हैं, open interest कैसे काम करता है इसकी समझ तीनों क्षेत्रों में काम आती है। अब तक चर्चा ज़्यादातर daily bar charts पर थी। अगला कदम दायरा बढ़ाकर **weekly और monthly charts** से लंबी अवधि का trend analysis सीखना है, यानी अगला अध्याय।
+
+---
+
+# अध्याय 8: Long Term Charts
+(किताब पन्ने 181-194, PDF पन्ने 209-222)
+
+## परिचय
+
+Market को forecast और trade करने के लिए technician जितने charts इस्तेमाल करता है, उनमें **daily bar chart सबसे लोकप्रिय** है। यह आम तौर पर सिर्फ़ छह से नौ महीने को ढकता है; ज़्यादातर traders की रुचि छोटी अवधि की चाल में होती है, इसलिए daily chart उनका मुख्य औज़ार बन गया।
+
+पर इस निर्भरता और छोटी अवधि की धुन के कारण बहुत से लोग charting का एक **बहुत उपयोगी और फ़ायदेमंद हिस्सा** नज़रअंदाज़ कर देते हैं: **लंबी अवधि के trend analysis और forecasting के लिए weekly और monthly charts का इस्तेमाल।**
+
+Daily chart किसी market के जीवन का बहुत छोटा टुकड़ा है। पूरे trend analysis में यह भी देखना चाहिए कि रोज़ का price उसके **लंबी अवधि के trend ढाँचे** के मुक़ाबले कहाँ चल रहा है। इसलिए long range charts **ज़रूर** इस्तेमाल होने चाहिए। Daily chart में हर bar एक दिन का price दिखाता है; weekly और monthly charts में हर bar क्रमशः एक हफ़्ते और एक महीने की price action।
+
+> **Weekly और monthly charts का मक़सद price action को ऐसे संकुचित करना है कि समय का दायरा बहुत फैल जाए और बहुत लंबी अवधियों का अध्ययन हो सके।**
+
+## लंबी अवधि का नज़रिया क्यों ज़रूरी
+
+Long range charts market trend का वह दृश्य देते हैं जो अकेले daily charts से पाना **असंभव** है।
+
+- अध्याय 1 में कहा था कि chart analysis का एक बड़ा फ़ायदा यह है कि इसके सिद्धांत लगभग **किसी भी समय-आयाम** पर लागू होते हैं, long range forecasting समेत। तब उस भ्रम पर भी बात हुई थी कि technical analysis सिर्फ़ छोटी अवधि की "timing" तक सीमित रहे और लंबी अवधि का forecasting fundamental analyst पर छोड़ दिया जाए।
+- साथ दिए गए charts दिखाएँगे कि technical analysis के सिद्धांत (trend analysis, support और resistance levels, trendlines, percentage retracements, price patterns) long range price चालों पर बहुत अच्छे से लागू होते हैं।
+
+> **जो analyst इन लंबी अवधि के charts को नहीं देखता, वह बहुत सारी कीमती price जानकारी खो रहा है।**
+
+## Futures के लिए Continuation Charts बनाना
+
+एक futures contract की trading उम्र expire होने से पहले औसतन **डेढ़ साल** होती है। यह सीमित उम्र उस technician के लिए ज़ाहिर दिक्कत है जो कई साल पीछे जाने वाला long range chart बनाना चाहता है। **Stock market technicians को यह दिक्कत नहीं होती**: individual आम stocks और market averages के charts शुरुआत से उपलब्ध हैं।
+
+तो लगातार expire होते contracts के लिए लंबा chart कैसे बनाएँ? उत्तर है **continuation chart**। यहाँ "continuation" शब्द पर ध्यान दें।
+
+सबसे आम तरीका कई contracts को **जोड़ना** है: एक expire होता है तो अगला इस्तेमाल होता है। सबसे सरल तरीका, जो ज़्यादातर chart services अपनाती हैं:
+
+> **हमेशा सबसे पास expire होने वाले contract (nearest expiring contract) का price इस्तेमाल करें।** वह contract trading बंद करता है, तो अगला कतार वाला "nearest" बन जाता है और वही plot होता है।
+
+### Continuation charts बनाने के दूसरे तरीके
+Nearest contract जोड़ने से price की निरंतरता मिल जाती है, पर कुछ समस्याएँ हैं:
+- Expire होता contract अगले contract के मुक़ाबले कभी **बड़े premium या discount** पर चल सकता है, तो contract बदलने पर chart में अचानक दाम गिरता या कूदता दिख सकता है।
+- कुछ spot contracts expire होने से ठीक पहले **बहुत ज़्यादा volatile** हो जाते हैं।
+
+Futures technicians ने इन कभी-कभार की विकृतियों के कई तरीके निकाले:
+- कुछ expire होने से **एक-दो महीने पहले** ही nearest contract plot करना बंद कर देते हैं (spot month की volatility से बचने के लिए)।
+- कुछ nearest contract से पूरी तरह बचकर **दूसरा या तीसरा** contract chart करते हैं।
+- एक और तरीका: उस contract को chart करना जिसका **open interest सबसे ज़्यादा** हो, इस सोच पर कि वही delivery month बाज़ार के मूल्य की सबसे सच्ची तस्वीर है।
+- **ख़ास calendar months** जोड़कर भी बनता है: जैसे नवंबर soybean continuation chart सिर्फ़ हर साल के नवंबर soybean contract का इतिहास जोड़ेगा (यह तरीका **W.D. Gann** को पसंद था)।
+- कुछ चार्टिस्ट और आगे जाकर कई contracts का **औसत** निकालते हैं, या price के premium-discount को समायोजित करके contract बदलने को smooth करने वाले indices बनाते हैं।
+
+## The Perpetual Contract™
+
+Price निरंतरता की समस्या का नया हल **Robert Pelletier** (Commodity Systems, Inc. के अध्यक्ष) ने निकाला, जिसे **Perpetual Contract™** कहते हैं।
+- **उद्देश्य:** futures price इतिहास के कई साल **एक अटूट समय श्रृंखला** में देना।
+- **कैसे:** एक **स्थिर आगे की समय-अवधि** पर आधारित श्रृंखला बनाकर; जैसे हमेशा तीन या छह महीने आगे का मान। यह अवधि उपयोगकर्ता चुनता है।
+- Perpetual Contract™ उस अवधि को घेरने वाले दो futures contracts का **भारित औसत (weighted average)** है।
+- इसका मान असली price नहीं, दो दूसरे prices का भारित औसत है।
+- **मुख्य फ़ायदा:** सिर्फ़ nearest expiring contract इस्तेमाल करने की ज़रूरत ख़त्म, और delivery months के बीच बदलाव के दौरान की विकृतियाँ हटकर price श्रृंखला smooth हो जाती है।
+
+**Chart analysis के लिए** chart services के nearest-month continuation charts **काफ़ी** हैं। पर लगातार price श्रृंखला trading systems और indicators के **back-testing** के लिए ज़्यादा उपयोगी है। Continuous futures contracts बनाने के तरीकों की पूरी व्याख्या Appendix D (Greg Morris) में है।
+
+## लंबी अवधि के trend randomness को झुठलाते हैं
+
+Long range charts की सबसे चौंकाने वाली विशेषता: trends न सिर्फ़ बहुत साफ़ परिभाषित होते हैं, बल्कि अक्सर **कई साल तक चलते हैं**। सोचिए, ऐसे trend के आधार पर forecast बनाकर कई साल उसे बदलने की ज़रूरत ही न पड़े!
+
+इससे **randomness (अनियमितता)** का सवाल उठता है। Technical analysts यह नहीं मानते कि market action random और अप्रत्याशित है, पर सुरक्षित रूप से कहा जा सकता है कि जो भी randomness है वह **शायद बहुत छोटी अवधि की ही घटना** है।
+
+> **Trends का लंबी अवधियों तक, कई मामलों में सालों तक, टिके रहना Random Walk theorists के इस दावे के विरुद्ध ठोस तर्क है कि prices serially independent हैं और पिछली price action का भविष्य की price action पर कोई असर नहीं।**
+
+## Charts पर Patterns: Weekly और Monthly Reversals
+
+Long range charts पर price patterns वैसे ही समझे जाते हैं जैसे daily charts पर:
+- **Double tops और bottoms** और **head and shoulders reversals** बहुत प्रमुख हैं।
+- **Triangles** (आम तौर पर continuation patterns) अक्सर दिखते हैं।
+
+एक और pattern इन charts पर काफ़ी बार आता है: **weekly और monthly reversal**।
+- **Monthly chart पर:** नया monthly high, और फिर किसी महीने का close **पिछले महीने के close से नीचे**, अक्सर एक अहम turning point है, ख़ासकर जब यह बड़े support या resistance क्षेत्र के पास हो।
+- **Weekly reversals** weekly charts पर बहुत होते हैं। ये daily charts के **key reversal day** के बराबर हैं, पर long range charts पर इनका **महत्व कहीं ज़्यादा** है।
+
+## Long term से Short term charts की ओर
+
+Trend analysis करते समय charts को पढ़ने का **क्रम** समझना ज़रूरी है:
+
+> **पहले long range से शुरू करें और धीरे-धीरे near term तक आएँ।**
+
+कारण: अगर analyst सिर्फ़ near term तस्वीर से शुरू करे तो उसे नया price data जुड़ते ही अपने निष्कर्ष बार-बार बदलने पड़ते हैं। Daily chart का बारीक विश्लेषण long range charts देखने के बाद **पूरा दोबारा** करना पड़ सकता है। 20 साल तक पीछे जाने वाली बड़ी तस्वीर से शुरू करें तो सारा संबंधित data पहले से chart में है और सही परिप्रेक्ष्य मिल जाता है। जब analyst को पता हो कि market लंबी अवधि में कहाँ खड़ा है, तो वह धीरे-धीरे छोटी अवधि पर **"zero in"** करता है।
+
+**क्रम:**
+1. पहले **20 साल का monthly chart**: अहम chart patterns, major trendlines, और major support या resistance levels की निकटता देखें।
+2. फिर पिछले **पाँच साल का weekly chart**: वही प्रक्रिया।
+3. फिर पिछले **छह से नौ महीने का daily bar chart**: यानी "macro" से "micro" की ओर।
+4. और आगे जाना हो तो **intraday charts** से और बारीक अध्ययन।
+
+## लंबी अवधि के charts को inflation के लिए adjust क्यों न करें?
+
+अक्सर पूछा जाता है कि क्या पुराने price स्तर inflation के लिए समायोजित (adjust) किए जाने चाहिए। तर्क यह कि अमेरिकी dollar के मूल्य में बदलाव को दर्शाए बिना इन लंबी अवधि की peaks-troughs की वैधता क्या? यह विश्लेषकों में कुछ विवादित बिंदु है।
+
+**लेखक का मत: इन charts पर कोई adjustment आवश्यक नहीं है।** कारण:
+
+1. **मुख्य कारण:** markets ने ख़ुद ही ज़रूरी adjustment पहले से कर लिया है। जिस currency में commodity quote होती है उसका मूल्य गिरे तो commodity के दाम चढ़ते हैं; dollar का गिरना commodity prices को बढ़ाता है और dollar का चढ़ना ज़्यादातर commodities को गिराता है।
+2. 1970 के दशक की commodity तेज़ी और 1980-90 के दशक की गिरावट inflation के असर के क्लासिक उदाहरण हैं। 1970 के दशक में कहना कि दोगुने-तिगुने हुए commodity levels को बढ़ती inflation के लिए **घटाकर** देखें, बिल्कुल बेमतलब होता; **बढ़ते commodity markets ख़ुद उसी inflation की अभिव्यक्ति थे।** 1980 के बाद गिरते commodity markets लंबे समय की **disinflation** को दर्शाते हैं। सोना, जो अब 1980 की क़ीमत के आधे से भी कम का है, क्या कम inflation दर के हिसाब से adjust करें? **बाज़ार इसे पहले ही कर चुका है।**
+3. **अंतिम बिंदु तकनीकी सिद्धांत की जड़ तक जाता है:** price action **सब कुछ discount कर लेती है, inflation समेत।** सभी वित्तीय markets inflation और deflation के दौरों तथा currency मूल्य के बदलावों के हिसाब से ढल जाते हैं।
+
+इसका असली उत्तर charts में ही है: कई markets कई साल पहले बने ऐतिहासिक resistance levels पर नाकाम होते हैं, और कई साल से न दिखे support levels से उछलते हैं। यह भी साफ़ है कि 1980 के दशक की शुरुआत से गिरती inflation ने bonds और stocks की तेज़ी को सहारा दिया। लगता है इन markets ने भी अपना inflation adjustment ख़ुद कर लिया है।
+
+[Figure 8.1](charts/murphy-ch8-p187.png): **सोने का 1980 का peak** दो दशक की निम्न inflation का आगाज़ था। निम्न inflation में आम तौर पर सोने के दाम गिरते हैं और stocks चढ़ते हैं (chart में Gold और Dow Industrials दोनों हैं)। चार्ट को inflation के लिए फिर क्यों adjust करें? वह पहले ही हो चुका है।
+
+## Long term charts trading के लिए नहीं हैं
+
+Long term charts **trading के उद्देश्य** से नहीं बने। **Market analysis** (forecasting) और market में **timing** (positions लेने का वक़्त) में फ़र्क करना होगा।
+
+- Long term charts **analysis** में मदद करते हैं: मुख्य trend और price objectives तय करने में।
+- पर वे entry और exit points की **timing** के लिए उपयुक्त नहीं हैं और उसके लिए इस्तेमाल नहीं होने चाहिए।
+- उस नाज़ुक काम के लिए **daily और intraday charts** चाहिए।
+
+## Long term charts के उदाहरण
+
+अगले पन्नों में long term weekly और monthly charts के उदाहरण (Figures 8.2 से 8.12) हैं। Charts पर बनाई रेखाएँ केवल: long term **support और resistance levels, trendlines, percentage retracements, weekly reversals** और कभी-कभार कोई **price pattern**।
+
+> **जो कुछ भी daily chart पर किया जा सकता है, वह weekly या monthly chart पर भी किया जा सकता है।**
+
+आगे चलकर दिखाया जाएगा कि कैसे अलग-अलग technical indicators इन long term charts पर लगते हैं और weekly charts के signals छोटी अवधि की timing के फ़ैसलों के लिए कीमती **filter** बनते हैं। याद रखें कि long range price trends का अध्ययन करते समय **semilog chart scaling** ज़्यादा मूल्यवान हो जाती है।
+
+### Figures की व्याख्या (किताब के captions के अनुसार)
+
+| Figure | Chart | क्या दिखाता है |
+|---|---|---|
+| [8.2](charts/murphy-ch8-p189.png) | Phlx Semiconductor Index (weekly) | 1997 के अंत की गिरावट ठीक **62% retracement** स्तर पर रुकी और पिछली बसंत में बने **chart support** से उछली (गोले में)। Weekly chart का मूल्यवान परिप्रेक्ष्य। |
+| [8.3](charts/murphy-ch8-p189.png) | General Motors (weekly) | 1998 की शुरुआती bottom ठीक 1995-96 के lows पर खींची **तीन साल की up trendline** पर शुरू हुई। इसीलिए weekly charts पर नज़र रखना अच्छा है। |
+| [8.4](charts/murphy-ch8-p190.png) | Burlington Resources (monthly) | 1997 की rally ठीक उसी स्तर पर रुकी जहाँ 1989 और 1993 की rallies रुकी थीं। 1995 की bottom 1991 की bottom वाले स्तर पर। **"कौन कहता है charts की याददाश्त नहीं?"** |
+| [8.5](charts/murphy-ch8-p190.png) | Inco Ltd (monthly) | 1997 की rally में निवेशक को पता हो सकता था कि 1989, 1991 और 1995 के tops ठीक **38** पर बने थे। |
+| [8.6](charts/murphy-ch8-p191.png) | IBM (monthly) | 1993 की bottom ठीक उसी स्तर (लगभग 20) पर जहाँ 20 साल पहले 1974 की bottom बनी थी। **8 साल की down trendline का 1995 में टूटना** नए बड़े uptrend की पुष्टि थी। |
+| [8.7](charts/murphy-ch8-p191.png) | Helmerich & Payne (monthly) | आख़िर 1996 में 19 के ऊपर breakout, जहाँ 1987, 1990 और 1993 में नाकाम रहा था। 1996 के अंत की pullback 28 पर, यानी 1980 की peak के पास। |
+| [8.8](charts/murphy-ch8-p192.png) | Dow Jones & Co (monthly) | 1988 से 1997 तक (**10 साल**) बनता **head and shoulders bottom**। Right shoulder ख़ुद bullish ascending triangle की शक्ल में। **42** पर neckline के ऊपर breakout ने bottom पूरा किया। |
+| [8.9](charts/murphy-ch8-p192.png) | Southwest Airlines (monthly) | **साढ़े तीन साल का** bullish symmetrical triangle monthly chart पर आसानी से दिखा; daily chart पर शायद न दिखता। |
+| [8.10](charts/murphy-ch8-p193.png) | Dow Utilities (monthly) | 1994 की bottom **20 साल पुरानी trendline** से उछली। "जो कहते हैं कि पुरानी price action का भविष्य पर कोई असर नहीं, वे इन charts पर दोबारा नज़र डालें।" |
+| [8.11](charts/murphy-ch8-p193.png) | जापानी Nikkei (monthly, **linear scale**) | 1982 और 1984 के lows के नीचे खींची लंबी trendline (line 1) **1992 की शुरुआत में लगभग 22,000** पर टूटी, यानी असली peak के **दो साल बाद**। |
+| [8.12](charts/murphy-ch8-p194.png) | वही Nikkei chart (**log scale**) | Line 1 पिछली figure वाली trendline है। ज़्यादा तीखी **line 2** 1990 के मध्य में **30,000** पर टूटी। **Log charts पर up trendlines linear charts की up trendlines से जल्दी टूटती हैं।** |
+
+इन examples से सीख: long term charts पर support, resistance, trendlines और patterns ठीक उसी तरह काम करते हैं जैसे daily charts पर, पर उनका महत्व और भी बड़ा है (चूँकि वे सालों के दबाव को दर्शाते हैं)।

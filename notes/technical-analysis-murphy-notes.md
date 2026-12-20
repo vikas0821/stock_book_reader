@@ -82,3 +82,14 @@
 - Blowoff (top, भारी volume का उफान) और selling climax (bottom)।
 - COT report: commercials आम तौर पर सही, large/small traders गलत।
 - Put/call ratio contrary indicator: बहुत ऊँचा = oversold, बहुत नीचा = overbought।
+
+## अध्याय 8: Long Term Charts
+- Daily chart सबसे लोकप्रिय, पर लंबी अवधि के विश्लेषण के लिए weekly और monthly charts ज़रूरी।
+- सभी technical सिद्धांत (trendlines, support-resistance, retracements, patterns) long range charts पर लागू।
+- Futures के लिए continuation chart: nearest expiring contract जोड़ना; Perpetual Contract™ (दो contracts का भारित औसत) back-testing के लिए बेहतर।
+- लंबे trends का सालों चलना randomness के दावे के विरुद्ध तर्क।
+- Weekly और monthly reversal: daily key reversal day जैसा, पर कहीं ज़्यादा महत्वपूर्ण।
+- क्रम: पहले 20 साल का monthly, फिर 5 साल का weekly, फिर 6-9 महीने का daily ("macro से micro")।
+- Inflation adjustment ज़रूरी नहीं: price action सब कुछ (inflation समेत) discount कर लेती है।
+- Long term charts analysis के लिए, trading timing के लिए नहीं (उसके लिए daily/intraday)।
+- Log scale पर up trendlines जल्दी टूटती हैं; long term में semilog ज़्यादा मूल्यवान।
