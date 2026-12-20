@@ -1,1 +1,154 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Notes</title></head><body style="font-family:sans-serif;text-align:center;margin-top:20vh">Setting up. Notes will appear after the first publish.</body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Notes</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; font-family: "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif; }
+#login { max-width: 340px; margin: 18vh auto 0; padding: 0 18px; text-align: center; }
+#login h1 { font-size: 1.4em; }
+#login input[type=password] { width: 100%; box-sizing: border-box; font-size: 18px; padding: 10px; margin: 10px 0; }
+#login button { font-size: 17px; padding: 10px 28px; }
+#login label { display: block; font-size: .9em; margin: 6px 0 14px; }
+#err { color: #c0392b; min-height: 1.4em; }
+#app { display: none; }
+#out { position: fixed; right: 8px; bottom: 8px; font-size: 12px; opacity: .7; background: Canvas; border: 1px solid #8886; border-radius: 4px; padding: 3px 8px; z-index: 20; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; background: #4a90d9; color: #fff; padding: 10px 14px; display: none; z-index: 30; }
+#bar a { color: #fff; font-weight: bold; margin-right: 14px; }
+#lb { position: fixed; inset: 0; background: #000e; display: none; z-index: 40; overflow: auto; }
+#lb .btns { position: sticky; top: 0; padding: 8px; text-align: right; background: #000a; }
+#lb button { font-size: 16px; padding: 6px 14px; margin-left: 8px; }
+#lb img { display: block; margin: 0 auto; background: #fff; max-width: 100%; }
+#lb.zoom img { max-width: none; width: 220%; }
+</style>
+<style id="pagecss"></style>
+</head>
+<body>
+<div id="login">
+  <h1>📚 Stock market notes</h1>
+  <form id="f">
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus>
+    <label><input id="rem" type="checkbox" checked> इस device पर याद रखें</label>
+    <button type="submit">खोलें</button>
+    <div id="err"></div>
+  </form>
+</div>
+<div id="app"><div id="content"></div><a id="out" href="#">Logout</a></div>
+<div id="bar"></div>
+<div id="lb"><div class="btns"><button id="lbz">Zoom</button><button id="lbx">बंद</button></div><img id="lbimg" alt=""></div>
+<script>
+const SALT = "9fd152a6b21f150bc6b8dd442992a8ce", ITER = 250000;
+const $ = id => document.getElementById(id);
+const hex2buf = h => Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16)));
+const MIME = { png: "image/png", jpg: "image/jpeg", pdf: "application/pdf" };
+let KEY = null, current = null;
+const blobs = new Map();
+
+async function deriveKey(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: hex2buf(SALT), iterations: ITER, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+}
+async function fetchDec(path) {
+  const r = await fetch("enc/" + path + ".enc");
+  if (!r.ok) throw new Error("fetch " + r.status);
+  const b = new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, KEY, b.slice(12));
+}
+async function blobUrl(path) {
+  if (!blobs.has(path)) {
+    const ext = path.split(".").pop().toLowerCase();
+    blobs.set(path, URL.createObjectURL(new Blob([await fetchDec(path)], { type: MIME[ext] || "application/octet-stream" })));
+  }
+  return blobs.get(path);
+}
+const clean = h => h.split("?")[0].split("#")[0];
+
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    io.unobserve(e.target);
+    blobUrl(e.target.dataset.src).then(u => { e.target.src = u; }).catch(() => {});
+  }
+}, { rootMargin: "800px" });
+
+async function show(page, push) {
+  const html = new TextDecoder().decode(await fetchDec(page));
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  $("pagecss").textContent = doc.querySelector("style").textContent;
+  $("content").innerHTML = doc.body.innerHTML;
+  document.title = doc.title;
+  current = page;
+  if (push) history.pushState({}, "", "?p=" + encodeURIComponent(page));
+  window.scrollTo(0, 0);
+  document.querySelectorAll("#content img").forEach(img => {
+    img.dataset.src = clean(img.getAttribute("src"));
+    img.removeAttribute("src");
+    io.observe(img);
+  });
+}
+function pageFromUrl() { return new URLSearchParams(location.search).get("p") || "index.html"; }
+
+async function lightbox(path) {
+  $("lbimg").src = await blobUrl(path);
+  $("lb").classList.remove("zoom");
+  $("lb").style.display = "block";
+}
+async function openPdf(path) {
+  const bar = $("bar");
+  bar.style.display = "block";
+  bar.textContent = "PDF तैयार हो रही है…";
+  try {
+    const u = await blobUrl(path);
+    const name = path.split("/").pop();
+    bar.innerHTML = '<a target="_blank" href="' + u + '">PDF खोलें</a><a download="' + name + '" href="' + u + '">Download</a><a href="#" id="barx">बंद</a>';
+    $("barx").onclick = ev => { ev.preventDefault(); bar.style.display = "none"; };
+  } catch (e) { bar.textContent = "PDF नहीं खुल सकी"; }
+}
+
+$("content").addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  const h = a.getAttribute("href");
+  if (!h || h.startsWith("#")) return;
+  e.preventDefault();
+  const p = clean(h);
+  if (p.endsWith(".html")) show(p, true);
+  else if (p.startsWith("charts/")) lightbox(p);
+  else if (p.startsWith("pdf/")) openPdf(p);
+});
+$("lbx").onclick = () => { $("lb").style.display = "none"; };
+$("lbz").onclick = () => $("lb").classList.toggle("zoom");
+window.addEventListener("popstate", () => { if (KEY && pageFromUrl() !== current) show(pageFromUrl(), false); });
+$("out").onclick = e => { e.preventDefault(); localStorage.removeItem("notes-key"); location.href = location.pathname; };
+
+async function enter() {
+  $("login").style.display = "none";
+  $("app").style.display = "block";
+  await show(pageFromUrl(), false);
+}
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("err").textContent = "जाँच रहे हैं…";
+  try {
+    KEY = await deriveKey($("pw").value);
+    await fetchDec("index.html");
+  } catch (_) { KEY = null; $("err").textContent = "गलत password"; return; }
+  if ($("rem").checked) localStorage.setItem("notes-key", JSON.stringify(await crypto.subtle.exportKey("jwk", KEY)));
+  enter();
+});
+(async () => {
+  if (!window.crypto || !crypto.subtle) { $("err").textContent = "यह browser सुरक्षित (https) connection पर ही चलता है"; return; }
+  const saved = localStorage.getItem("notes-key");
+  if (!saved) return;
+  try {
+    KEY = await crypto.subtle.importKey("jwk", JSON.parse(saved), { name: "AES-GCM" }, true, ["decrypt"]);
+    await fetchDec("index.html");
+    enter();
+  } catch (_) { KEY = null; localStorage.removeItem("notes-key"); }
+})();
+</script>
+</body>
+</html>
