@@ -93,3 +93,17 @@
 - Inflation adjustment ज़रूरी नहीं: price action सब कुछ (inflation समेत) discount कर लेती है।
 - Long term charts analysis के लिए, trading timing के लिए नहीं (उसके लिए daily/intraday)।
 - Log scale पर up trendlines जल्दी टूटती हैं; long term में semilog ज़्यादा मूल्यवान।
+
+
+## अध्याय 9: Moving Averages
+- Moving average: trend-following और smoothing device; follower है, leader नहीं (हमेशा lag); यांत्रिक नियमों के कारण computer के लिए आसान।
+- छोटा औसत संवेदनशील (जल्दी signal, ज़्यादा whipsaw); लंबा औसत धीमा पर भरोसेमंद; trend पलटने पर लंबा औसत ज़्यादा "give back" करता है।
+- प्रकार: simple (बराबर वज़न), linearly weighted (10×, 9×… ÷55), exponential (हालिया को ज़्यादा; 10%/90% ≈ 20 day, 5% ≈ 40 day)।
+- एक औसत: close के ऊपर buy, नीचे sell। Double crossover: 5/20, 10/50। Triple: 4-9-18 (R.C. Allen); क्रम 4>9>18 uptrend।
+- Envelopes: 21 day पर 3%, 10 week पर 5%, 40 week पर 10%; बाहर निकलना = overextended।
+- Bollinger Bands: 20 day औसत ± 2 standard deviations (95% data); चौड़ाई volatility दिखाती है; ज़्यादा चौड़ा = trend ख़त्म होने के क़रीब, बहुत संकरा = नया trend।
+- Cycles: monthly cycle 20-21 दिन; harmonics (×2, ÷2) से 5, 10, 20, 40 day की लोकप्रियता; 21 day और 13 week Fibonacci।
+- Weekly औसत: 10/13 week और 30/40 week; 40 week bull market में support।
+- फ़ायदा: profits run, losses cut का अनुशासन। नुकसान: sideways market (1/3 से 1/2 समय) में बहुत ख़राब; ADX (अध्याय 15) से trending है या नहीं; oscillators विकल्प।
+- 4 Week Rule (Donchian): 4 हफ़्ते के high के ऊपर खरीद, low के नीचे बिक्री; एक-दो हफ़्ते की अवधि exit/filter; 1, 2, 4, 8 हफ़्ते (harmonics); price channels; Lukac के शोध में channel breakout सबसे ऊपर।
+- Optimization Holy Grail नहीं; कुछ markets में ही करें; out-of-sample test। Adaptive Moving Average (Kaufman): Efficiency Ratio से गति बदलता है।

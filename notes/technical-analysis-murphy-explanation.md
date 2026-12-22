@@ -1663,3 +1663,293 @@ Long term charts **trading के उद्देश्य** से नहीं
 | [8.12](charts/murphy-ch8-p194.png) | वही Nikkei chart (**log scale**) | Line 1 पिछली figure वाली trendline है। ज़्यादा तीखी **line 2** 1990 के मध्य में **30,000** पर टूटी। **Log charts पर up trendlines linear charts की up trendlines से जल्दी टूटती हैं।** |
 
 इन examples से सीख: long term charts पर support, resistance, trendlines और patterns ठीक उसी तरह काम करते हैं जैसे daily charts पर, पर उनका महत्व और भी बड़ा है (चूँकि वे सालों के दबाव को दर्शाते हैं)।
+
+
+---
+
+# अध्याय 9: Moving Averages
+(किताब पन्ने 195-223, PDF पन्ने 223-251)
+
+## परिचय
+
+**Moving average** सभी technical indicators में सबसे बहुमुखी और सबसे ज़्यादा इस्तेमाल होने वाले में से एक है। इसे बनाने का तरीका और इसकी आसान **quantify और test** करने की क्षमता इसे आज चल रहे कई **mechanical trend-following systems** की बुनियाद बनाती है।
+
+Chart analysis ज़्यादातर व्यक्तिपरक (subjective) है और computerization के लिए कठिन। Moving average के नियम इसके उलट computer में आसानी से डाले जा सकते हैं, जो फिर ठोस buy और sell signals बनाता है। दो technicians इस बात पर असहमत हो सकते हैं कि कोई pattern triangle है या wedge, या volume pattern bull का पक्ष लेता है या bear का; पर moving average के trend signals **सटीक होते हैं और बहस के लायक नहीं**।
+
+**Moving average** क्या है? जैसा दूसरा शब्द बताता है, यह आँकड़ों के एक निश्चित समूह का **औसत** है। मान लें 10 दिन के closing prices का औसत चाहिए: पिछले 10 दिन के prices जोड़ें और 10 से भाग दें। **"Moving"** इसलिए, क्योंकि गणना में सिर्फ़ ताज़ा 10 दिन के prices लिए जाते हैं; यानी औसत किए जाने वाले आँकड़ों का समूह हर नए trading day के साथ आगे खिसकता है। सबसे आम तरीका: पिछले 10 दिन के closing prices का कुल जोड़ रखें; हर दिन नया close जोड़ें और 11 दिन पहले का close घटाएँ; नया कुल 10 से भाग दें।
+
+यह **simple 10 day moving average of closing prices** का उदाहरण है। पर दूसरे प्रकार के moving averages भी हैं, और कई सवाल हैं: कितने दिनों का औसत? short term या long term? क्या सभी markets के लिए कोई एक **सबसे अच्छा** moving average है, या हर market का अलग? क्या closing price औसत करने के लिए सबसे अच्छी है? क्या एक से ज़्यादा औसत इस्तेमाल करने चाहिए? कौन सा प्रकार बेहतर है (simple, linearly weighted, exponentially smoothed)? क्या कुछ समय moving averages बेहतर काम करते हैं? इस अध्याय में इन सवालों पर बात होगी।
+
+[Figure 9.1a](charts/murphy-ch9-p196.png): S&P 500 के daily chart पर 10 day moving average। Prices ने औसत रेखा को कई बार काटा (तीरों पर), फिर आख़िर में ऊपर मुड़े। बाद की rally में prices औसत के ऊपर बने रहे।
+
+## Moving Average: Time Lag वाला Smoothing Device
+
+Moving average मूलतः एक **trend following device** है। इसका उद्देश्य संकेत देना है कि **नया trend शुरू हुआ है या पुराना ख़त्म या पलट गया है**; यानी trend की प्रगति पर नज़र रखना। इसे एक **घुमावदार trendline** की तरह देखा जा सकता है। यह standard chart analysis की तरह market action का **अनुमान नहीं** लगाता।
+
+> **Moving average follower है, leader नहीं। यह कभी अनुमान नहीं लगाता, सिर्फ़ प्रतिक्रिया देता है।** यह market का पीछा करता है और बताता है कि trend शुरू हो चुका है, पर **घटना के बाद**।
+
+यह **smoothing device** भी है: price data का औसत करने से ज़्यादा चिकनी रेखा बनती है, जिससे underlying trend देखना आसान होता है। पर अपने स्वभाव से यह रेखा बाज़ार की चाल से **पीछे (lag)** चलती है।
+
+- **छोटा** moving average (जैसे 20 day) price action से 200 day के औसत की तुलना में ज़्यादा **सटीक चिपका** चलता है। छोटे औसत में time lag कम होता है, पर कभी **पूरी तरह ख़त्म नहीं** होता।
+- छोटे औसत price के प्रति ज़्यादा **संवेदनशील**; लंबी अवधि के औसत कम संवेदनशील।
+- कुछ तरह के markets में छोटा औसत फ़ायदेमंद, तो कभी लंबा और कम संवेदनशील औसत ज़्यादा उपयोगी।
+
+[Figure 9.1b](charts/murphy-ch9-p198.png): 20 day बनाम 200 day। अगस्त से जनवरी के sideways दौर में prices ने छोटे औसत को कई बार काटा; पर पूरे समय 200 day के औसत के **ऊपर** बने रहे।
+
+### कौन से Prices का औसत लें
+अब तक हर उदाहरण में **closing price** लिया गया। इसे दिन का सबसे अहम price और moving average में सबसे आम माना जाता है, पर कुछ technicians दूसरे prices पसंद करते हैं:
+- कुछ **midpoint** (दिन की range को 2 से भाग करके)।
+- कुछ closing price को भी जोड़ते हैं: **high, low और close** का जोड़ 3 से भाग।
+- कुछ **price bands** बनाते हैं: high और low का अलग-अलग औसत। नतीजा दो अलग moving average रेखाएँ जो एक तरह की **volatility buffer या neutral zone** का काम करती हैं।
+
+इन विविधताओं के बावजूद **closing price** ही सबसे आम है, और इस अध्याय में भी ज़्यादातर यही है।
+
+## Moving Average के प्रकार
+
+### Simple Moving Average
+**Simple moving average** (अंकगणितीय माध्य) ज़्यादातर technical analysts इस्तेमाल करते हैं। पर कुछ इसकी उपयोगिता पर **दो बिंदुओं** पर सवाल उठाते हैं:
+1. सिर्फ़ औसत की अवधि (जैसे पिछले 10 दिन) ही ध्यान में आती है।
+2. यह हर दिन के price को **बराबर वज़न** देता है। 10 day औसत में आख़िरी दिन का वही वज़न है जो पहले दिन का: हर दिन 10%। 5 day औसत में हर दिन 20%। कुछ analysts मानते हैं कि हालिया price action को **ज़्यादा वज़न** मिलना चाहिए।
+
+### Linearly Weighted Moving Average
+वज़न की समस्या सुधारने के लिए: 10 दिन के औसत में **10वें दिन का close 10 से गुणा, 9वें का 9 से, 8वें का 8 से**, और ऐसे ही आगे। कुल को गुणकों के जोड़ (10+9+8+…+1 = **55**) से भाग देते हैं। ज़्यादा वज़न हालिया closings को मिलता है। पर यह औसत फिर भी सिर्फ़ औसत की लंबाई के भीतर की price action को ही गिनता है।
+
+### Exponentially Smoothed Moving Average
+यह प्रकार **दोनों समस्याएँ** हल करता है:
+- हालिया data को **ज़्यादा वज़न** (इसलिए भारित औसत), और
+- पुराने price data को कम महत्व पर, पर उपकरण के **जीवन भर के सारे data** को गणना में शामिल करता है।
+- उपयोगकर्ता हालिया दिन के price को ज़्यादा या कम वज़न देने के लिए weighting **समायोजित** भी कर सकता है। यह आख़िरी दिन के price को एक प्रतिशत मान देकर और उसे पिछले दिन के मान के प्रतिशत में जोड़कर होता है। दोनों प्रतिशतों का जोड़ **100** होता है।
+
+> उदाहरण: आख़िरी दिन को 10% (.10) और पिछले दिन के मान को 90% (.90): यानी आख़िरी दिन को कुल वज़न का 10%, जो **20 day औसत** के बराबर है। आख़िरी दिन को 5% (.05) दें तो वह कम संवेदनशील है, जो **40 day औसत** के बराबर है।
+
+[Figure 9.2](charts/murphy-ch9-p200.png): 40 day exponential moving average (बिंदीदार रेखा) simple 40 day औसत (ठोस रेखा) से ज़्यादा संवेदनशील है।
+
+**Computer सब आसान कर देता है:** आपको बस दिनों की संख्या (10, 20, 40…) और औसत का प्रकार (simple, weighted या exponential) चुनना है। आप एक, दो या तीन औसत भी चुन सकते हैं।
+
+## एक Moving Average का इस्तेमाल
+
+**Simple moving average** सबसे आम है और यही यहाँ मुख्य है। कुछ traders trend signals के लिए सिर्फ़ **एक** औसत इस्तेमाल करते हैं। औसत उसी trading day पर price action के साथ bar chart पर plot होता है।
+
+- **Closing price औसत के ऊपर जाए** तो **buy signal**।
+- **Prices औसत के नीचे जाएँ** तो **sell signal**।
+- अतिरिक्त पुष्टि के लिए कुछ technicians यह भी चाहते हैं कि **औसत ख़ुद** उसी दिशा में मुड़े जिस दिशा में price ने उसे काटा।
+
+[Figure 9.3: Intel, 50 day](charts/murphy-ch9-p201.png): अक्टूबर में prices 50 day औसत के नीचे गिरे (बाएँ गोले में)। Sell signal तब और मज़बूत, जब औसत भी नीचे मुड़ा (बाएँ तीर पर)। जनवरी का buy signal तब पुष्ट हुआ जब औसत ख़ुद ऊपर मुड़ा।
+
+### Sensitivity का समझौता
+बहुत छोटा औसत (5 या 10 day) prices का बहुत नज़दीक से पीछा करता है, और **कई crossings** होते हैं। यह **अच्छा भी, बुरा भी**:
+- बहुत संवेदनशील औसत से **ज़्यादा trades** (ज़्यादा commission) और कई **false signals (whipsaws)**। अगर औसत बहुत संवेदनशील हो तो कुछ छोटी अवधि की random price चाल ("noise") बुरे trend signals बना देती है।
+- पर छोटा औसत ज़्यादा **जल्दी** signals देता है। जितना संवेदनशील, उतना जल्दी signal।
+
+इसलिए यह **trade-off** है। चाल ऐसा औसत ढूँढने की है जो जल्दी signal देने लायक संवेदनशील हो, पर ज़्यादातर random "noise" से बचने लायक असंवेदनशील।
+
+[Figure 9.4: Intel, 10 बनाम 50 day](charts/murphy-ch9-p202.png): छोटा औसत जल्दी signal देता है, लंबा धीमा पर ज़्यादा भरोसेमंद। 10 day bottom पर पहले मुड़ा, पर नवंबर में **समय से पहले buy signal** और फरवरी में **बेवक़्त sell signal** भी दिया (डिब्बों में)।
+
+**एक और निष्कर्ष:** लंबा औसत तब बेहतर काम करता है जब trend चल रहा है; पर trend पलटने पर वह बहुत ज़्यादा **"gives back"** कर देता है। उसकी वही असंवेदनशीलता, जिसने उसे trend के दौरान छोटे सुधारों में उलझने से बचाया था, trend के असल में पलटने पर trader के ख़िलाफ़ काम करती है। इसलिए:
+
+> **लंबे औसत तब बेहतर जब तक trend बना है; पर trend पलटने की प्रक्रिया में छोटा औसत बेहतर है।**
+
+इसलिए अकेला moving average इस्तेमाल करने के कुछ नुकसान हैं, और **दो** इस्तेमाल करना ज़्यादा फ़ायदेमंद है।
+
+## दो Averages से Signals: Double Crossover Method
+
+**Buy signal तब बनता है जब छोटा औसत लंबे औसत के ऊपर निकल जाए।** दो लोकप्रिय जोड़ियाँ: **5 और 20 day**, और **10 और 50 day**।
+- 5/20: 5 day, 20 day के ऊपर जाए तो buy; 5 day, 20 के नीचे जाए तो sell।
+- 10/50: 10 day, 50 day के ऊपर जाए तो uptrend का signal; 10 day, 50 के नीचे खिसके तो downtrend।
+
+यह तकनीक एक औसत की तुलना में market से **थोड़ा और पीछे** चलती है, पर **whipsaws कम** देती है।
+
+- [Figure 9.5: Crude Oil, 5 और 20 day](charts/murphy-ch9-p204.png): futures traders में लोकप्रिय। अक्टूबर में 5 day, 20 day के नीचे गिरा (गोले में) और पूरी crude oil की गिरावट पकड़ ली।
+- [Figure 9.6: Intel, 10 और 50 day](charts/murphy-ch9-p205.png): stock traders की पसंद। अक्टूबर में 10 day, 50 day के नीचे (बाएँ गोले में) जिससे **समय पर sell signal** मिला। जनवरी में उल्टा bullish crossover (नीचे गोले में)।
+
+## तीन Averages: Triple Crossover Method
+
+सबसे लोकप्रिय **4-9-18 day** moving average combination है, जो मुख्यतः **futures trading** में इस्तेमाल होता है। यह धारणा सबसे पहले **R.C. Allen** ने 1972 की अपनी किताब *How to Build a Fortune in Commodities* में बताई, और फिर 1974 की *How to Use the 4-Day, 9-Day and 18-Day Moving Averages to Earn Larger Profits from Commodities* में। यह 5, 10 और 20 day औसतों का ही एक रूप है, जो commodity हलकों में व्यापक हैं। कई commercial chart services 4-9-18 के औसत छापती हैं, और कई charting software (जब तीन औसत plot कराएँ) इसे default रखते हैं।
+
+### 4-9-18 system कैसे इस्तेमाल करें
+औसत जितना छोटा, price trend का उतना ही करीब पीछा करता है। इसलिए तीनों में सबसे छोटा **4 day** trend का सबसे नज़दीकी पीछा करेगा, फिर 9 day, फिर 18 day।
+
+- **Uptrend में** सही क्रम: 4 day, 9 day के **ऊपर**, जो 18 day के ऊपर।
+- **Downtrend में** उल्टा: 4 day सबसे नीचे, फिर 9, फिर 18।
+
+[Figure 9.7a: Japanese Yen, 9 और 18 day](charts/murphy-ch9-p206.png) · [Figure 9.7b: Yen, 4-9-18](charts/murphy-ch9-p207.png)
+
+**Downtrend में buy:**
+- **Buying alert:** 4 day, 9 और 18 दोनों के ऊपर निकले।
+- **Confirmed buy signal:** फिर 9 day, 18 day के ऊपर निकले। तब क्रम बनता है: **4 > 9 > 18**।
+- Corrections या consolidation के दौरान कुछ **आपस में गुँथना (intermingling)** हो सकता है। सामान्य uptrend बना रहता है। कुछ traders इस दौरान मुनाफ़ा निकालते हैं और कुछ इसे खरीदारी का मौक़ा मानते हैं। नियम लागू करने में काफ़ी **लचीलापन** है, इस पर निर्भर कि कोई कितना आक्रामक trade करना चाहता है।
+
+**Uptrend पलटने पर:** सबसे पहले सबसे छोटा (और सबसे संवेदनशील) औसत **4 day** 9 और 18 के नीचे गिरता है। यह सिर्फ़ **selling alert** है। कुछ traders इस पहले crossing को ही long positions बंद करने के लिए काफ़ी मानते हैं। फिर अगला लंबा औसत (9 day) 18 के नीचे गिरे, तो **confirmed sell short signal**।
+
+Figure 9.7a में: अक्टूबर के अंत में 9 day, 18 के नीचे गिरा (पहला गोला) तो sell signal; 1998 की शुरुआत में 9 day वापस 18 के ऊपर आया तो buy signal। Figure 9.7b में bottom पर: 4 day (ठोस रेखा) पहले मुड़कर दोनों दूसरी रेखाओं को काटता है, फिर 9 day, 18 day के ऊपर निकलता है (गोले में) और bottom का संकेत देता है।
+
+## Moving Average Envelopes
+
+एक अकेले moving average की उपयोगिता उसे **envelopes** से घेरकर बढ़ाई जा सकती है। **Percentage envelopes** बताते हैं कि market किसी दिशा में कब बहुत **खिंच (overextended)** गया है, यानी prices अपनी moving average रेखा से बहुत दूर भटक गए हैं।
+
+- Envelopes औसत के ऊपर और नीचे **निश्चित प्रतिशतों** पर रखे जाते हैं।
+- **छोटी अवधि के traders** अक्सर simple **21 day** औसत के चारों ओर **3% envelopes** लगाते हैं। जब prices किसी envelope (औसत से 3%) तक पहुँचें, तो छोटी अवधि का trend overextended माना जाता है।
+- **लंबी अवधि के विश्लेषण** के लिए: 10 week औसत के चारों ओर **5% envelopes**, या 40 week औसत के चारों ओर **10% envelope**।
+
+[Figure 9.8a: Dow, 3% envelopes (21 day)](charts/murphy-ch9-p208.png): envelopes के बाहर चाल यानी overextended stock market। [Figure 9.8b: 5% envelopes (10 week)](charts/murphy-ch9-p208.png): envelope के बाहर की चाल market के extremes पहचानने में मददगार।
+
+## Bollinger Bands
+
+यह तकनीक **John Bollinger** ने विकसित की। Envelope की तरह moving average के चारों ओर **दो trading bands** लगते हैं, पर Bollinger Bands औसत से **दो standard deviations** ऊपर और नीचे रखे जाते हैं। औसत आम तौर पर **20 day** का।
+
+**Standard deviation** एक सांख्यिकीय अवधारणा है जो बताती है कि prices औसत मान के आसपास कैसे बिखरे हैं। **दो standard deviations** लेने से यह सुनिश्चित होता है कि price data का **95%** दोनों bands के बीच आएगा।
+
+**नियम:** prices **ऊपरी band** को छुएँ तो upside पर overextended (**overbought**); **निचले band** को छुएँ तो downside पर overextended (**oversold**)।
+
+[Figure 9.9a: Dow, 20 day](charts/murphy-ch9-p209.png): अगस्त से जनवरी के sideways दौर में prices बाहरी bands को बार-बार छूती रहीं। Uptrend लौटने पर prices **ऊपरी band और 20 day औसत के बीच** चलीं। [Figure 9.9b: weekly, 20 week औसत](charts/murphy-ch9-p210.png): निचले band का हर स्पर्श (गोलों में) एक अहम market bottom और खरीदारी का मौक़ा था।
+
+### Bollinger Bands को targets की तरह
+सबसे सरल इस्तेमाल: ऊपरी और निचले bands को **price targets** मानना। यानी अगर prices निचले band से उछलकर 20 day औसत के ऊपर निकलें, तो **ऊपरी band** ऊपर का price target बन जाता है। 20 day औसत के नीचे निकलना निचले band को नीचे का target बताता है। **मज़बूत uptrend** में prices आम तौर पर ऊपरी band और 20 day औसत के बीच घटती-बढ़ती हैं; तब 20 day औसत के नीचे निकलना नीचे की ओर trend पलटने की चेतावनी है।
+
+### Band की चौड़ाई volatility नापती है
+Bollinger Bands और envelopes में एक बड़ा फ़र्क: **envelopes हमेशा एक स्थिर प्रतिशत की चौड़ाई पर रहते हैं, जबकि Bollinger Bands पिछले 20 दिन की volatility के हिसाब से फैलते और सिकुड़ते हैं।**
+
+- Price की volatility बढ़े तो दोनों bands के बीच की दूरी **चौड़ी** होती है; कम volatility के दौर में **सिकुड़ती** है।
+- Bands में बारी-बारी से फैलने और सिकुड़ने की प्रवृत्ति है।
+- Bands **असामान्य रूप से दूर** हों तो अक्सर संकेत कि **मौजूदा trend ख़त्म हो सकता है।**
+- Bands के बीच की दूरी **बहुत ज़्यादा सिकुड़** जाए तो अक्सर संकेत कि market **नया trend शुरू करने वाला** है।
+- Weekly और monthly charts पर भी लगते हैं: 20 *दिन* की जगह 20 *हफ़्ते* और 20 *महीने*।
+- Bollinger Bands **overbought/oversold oscillators** के साथ मिलाने पर सबसे अच्छे काम करते हैं (अगला अध्याय)। अतिरिक्त band तकनीकों के लिए Appendix A।
+
+### औसत को Center करना
+Moving average को plot करने का **सांख्यिकीय रूप से ज़्यादा सही** तरीका उसे **center** करना है, यानी उसे उस समय-अवधि के **बीच** में रखना जो वह ढकता है। 10 day औसत पाँच दिन पीछे; 20 day औसत 10 दिन पीछे।
+
+पर centering की **बड़ी कमी** है: trend बदलने के संकेत बहुत देर से मिलते हैं। इसलिए moving averages आम तौर पर अवधि के **अंत** में रखे जाते हैं, बीच में नहीं। Centering लगभग सिर्फ़ **cyclic analysts** अंतर्निहित market cycles अलग करने के लिए इस्तेमाल करते हैं।
+
+## Moving Averages और Cycles
+
+कई analysts मानते हैं कि **time cycles** market की चाल में अहम भूमिका निभाते हैं। चूँकि ये cycles दोहराए जाते हैं और नापे जा सकते हैं, इसलिए market tops या bottoms कब आएँगे, इसका अंदाज़ा लगाना संभव है। कई अलग time cycles एक साथ मौजूद हैं: छोटे 5 day cycle से **Kondratieff के लंबे 54 साल के cycle** तक। इस दिलचस्प शाखा पर अध्याय 14 में।
+
+यहाँ बात इतनी है कि किसी market को प्रभावित करने वाले अंतर्निहित cycles और सही moving averages के बीच **संबंध** लगता है। यानी moving averages को हर market के प्रमुख cycles से मेल खाने के लिए **समायोजित** किया जा सकता है।
+
+उदाहरण: **monthly cycle** commodity markets में सबसे जाने-माने cycles में से एक है। एक महीने में **20-21 trading days** होते हैं। Cycles आपस में **harmonically** जुड़े होते हैं: अगला लंबा cycle लंबाई में **दोगुना** और अगला छोटा **आधा**।
+
+इसलिए monthly cycle **5, 10, 20 और 40 day** moving averages की लोकप्रियता समझा सकता है: **20 day cycle** monthly cycle नापता है; **40 day** उसका दोगुना; **10 day** 20 का आधा; और **5 day** 10 का आधा। कई ज़्यादा इस्तेमाल होने वाले औसत (जैसे **4, 9 और 18 day**, जो 5, 10, 20 के ही रूप हैं) cyclic प्रभावों और पड़ोसी cycles के harmonic संबंधों से समझाए जा सकते हैं। संयोग से **4 हफ़्ते का cycle** आगे बताए गए **4 week rule** (और उसके छोटे रूप, 2 week rule) की सफलता में भी मदद कर सकता है।
+
+## Fibonacci Numbers का Moving Averages की तरह इस्तेमाल
+
+Fibonacci संख्या श्रृंखला Elliott Wave Theory के अध्याय में आएगी। पर यहाँ इतना कि यह रहस्यमय श्रृंखला (**13, 21, 34, 55** आदि) moving average विश्लेषण पर भी काफ़ी अच्छी बैठती लगती है। यह daily और weekly दोनों charts के लिए सच है। **21 day moving average एक Fibonacci संख्या है।** Weekly charts पर **13 week औसत** stocks और commodities दोनों में कीमती साबित हुआ है। विस्तृत चर्चा अध्याय 13 तक के लिए टाल दी गई है।
+
+## Long Term Charts पर Moving Averages
+
+इस तकनीक को **लंबी अवधि के trend विश्लेषण** में न भूलें। **10 या 13 week** जैसे लंबे औसत, **30 या 40 week** औसत के साथ, stock market विश्लेषण में लंबे समय से इस्तेमाल होते हैं, पर futures markets में इन पर उतना ध्यान नहीं गया। **10 और 40 week** moving averages weekly charts पर futures और stocks के **primary trend** पर नज़र रखने में मदद करते हैं।
+
+[Figure 9.10: Dow, weekly, 40 week औसत](charts/murphy-ch9-p213.png): weekly charts पर moving averages कीमती हैं। 40 week औसत bull market के सुधारों में **support** देता है, जैसा यहाँ दिखा (गोलों में)।
+
+## Moving Average के फ़ायदे और नुकसान
+
+**फ़ायदा:** moving averages के trend-following systems के रूप में लोकप्रिय होने का एक बड़ा कारण यह है कि वे **सफल trading की कुछ सबसे पुरानी कहावतों** को साकार करते हैं: **trend की दिशा में trade करो, मुनाफ़े को चलने दो और घाटे को छोटा काटो।** Moving average system उपयोगकर्ता को इन नियमों के पालन के लिए बाध्य करता है, क्योंकि वह इन्हीं सिद्धांतों पर आधारित ठोस buy और sell signals देता है।
+
+**नुकसान:** चूँकि ये स्वभाव से trend-following हैं, इसलिए **trending market** में सबसे अच्छे काम करते हैं। जब market **choppy** हो और sideways चले, तब बहुत ख़राब चलते हैं। और यह समय **एक-तिहाई से आधा** हो सकता है।
+
+इसी वजह से moving average तकनीक पर **बहुत ज़्यादा निर्भर होना ख़तरनाक** है। कुछ trending markets में moving average को हराया नहीं जा सकता: बस program को automatic कर दें। दूसरे समय **non-trending method** (जैसे overbought-oversold oscillator) ज़्यादा उचित है। (अध्याय 15 में **ADX** indicator बताया जाएगा, जो बताता है कि market trend में है या नहीं, और माहौल trending moving average तकनीक के पक्ष में है या non-trending oscillator के।)
+
+### Moving Averages Oscillators की तरह
+Oscillator बनाने का एक तरीका **दो moving averages के बीच का अंतर** तुलना करना है। इसलिए double crossover में दो औसतों का इस्तेमाल और महत्वपूर्ण और उपयोगी हो जाता है। एक तरीका दो **exponentially smoothed** औसतों की तुलना करता है: **MACD (Moving Average Convergence/Divergence)**। यह आंशिक रूप से oscillator की तरह इस्तेमाल होता है। इसकी व्याख्या अध्याय 10 में, जहाँ oscillators का पूरा विषय आएगा।
+
+### दूसरे Technical Data पर Moving Average
+Moving average लगभग **किसी भी technical data या indicator** पर लगाया जा सकता है: **open interest और volume** के आँकड़ों पर, **on balance volume** समेत; विभिन्न indicators और अनुपातों पर; और **oscillators** पर भी।
+
+## The Weekly Rule (Weekly Price Channel)
+
+Trend-following साधन के रूप में moving average के कुछ विकल्प हैं। सबसे जाने-माने और सबसे सफल में से एक **weekly price channel**, यानी **weekly rule**, है। इसमें moving average के कई फ़ायदे हैं, पर यह **कम समय लेने वाला और ज़्यादा सरल** है।
+
+पिछले दशक में computer तकनीक के सुधार के साथ **technical trading systems** पर काफ़ी शोध हुआ। ये systems **यांत्रिक (mechanical)** हैं, यानी इनमें मानवीय भावनाएँ और निर्णय हटा दिए गए हैं। शुरू में simple moving averages, फिर औसतों के double और triple crossovers, फिर linearly weighted और exponentially smoothed औसत। ये मुख्यतः trend-following हैं।
+
+पर और जटिल systems की चाह में कुछ **सरल तकनीकों** को नज़रअंदाज़ करने की प्रवृत्ति आ गई, जो अब भी बहुत अच्छा काम करती हैं और समय की कसौटी पर खरी उतरी हैं।
+
+**इतिहास:** 1970 में Dunn & Hargitt's Financial Services (Lafayette, Indiana) ने *Trader's Notebook* नाम की पुस्तिका प्रकाशित की। उस समय के सबसे जाने-माने commodity trading systems को computer से test और तुलना किया गया। अंतिम निष्कर्ष: **सबसे सफल system "4 week rule" था**, जिसे **Richard Donchian** ने विकसित किया। Donchian को commodity trend trading में यांत्रिक systems का अग्रणी माना जाता है (1983 में *Managed Account Reports* ने उन्हें futures money management में उत्कृष्ट योगदान के लिए पहला Most Valuable Performer Award दिया, और वह Donchian Award अब दूसरे योग्य लोगों को देती है)।
+
+**हाल का काम:** **Louis Lukac** (पहले Dunn & Hargitt के research director, अब Wizard Trading के अध्यक्ष) के शोध ने पुराने निष्कर्षों का समर्थन किया कि weekly rule जैसे **breakout (channel) systems** श्रेष्ठ नतीजे देते रहे हैं।
+- 1975-84 में test हुए **12 systems** में से सिर्फ़ **4** ने सार्थक मुनाफ़ा दिया। उन 4 में **2 channel breakout** systems थे और **एक dual moving average crossover** system।
+- Lukac और Brorsen का एक बाद का लेख (*The Financial Review*, नवंबर 1990) 1976-86 के data पर **23 technical trading systems** की और विस्तृत तुलना बताता है। फिर से **channel breakouts और moving average systems शीर्ष पर** रहे।
+- Lukac का अंतिम निष्कर्ष: **channel breakout system** सभी technical trading system के परीक्षण और विकास के लिए उनकी व्यक्तिगत पसंद का सर्वश्रेष्ठ शुरुआती बिंदु है।
+
+### The 4 Week Rule
+यह मुख्यतः **futures trading** के लिए है। इस पर आधारित system **सरलता की मूर्ति** है:
+1. जब price पिछले **चार पूरे calendar weeks के highs** से ऊपर निकले, तब **short positions cover करें और long खरीदें**।
+2. जब price पिछले **चार पूरे calendar weeks के lows** से नीचे गिरे, तब **long positions बंद करें और short बेचें**।
+
+जैसा यहाँ बताया गया, system **continuous** है, यानी trader के पास **हमेशा** कोई position होती है, long या short। आम तौर पर continuous systems में एक बुनियादी कमज़ोरी होती है: trendless दौर में वे market में रहकर **whipsaw** हो जाते हैं। पहले ही कहा गया है कि trend-following systems sideways या trendless चरणों में अच्छा काम नहीं करते।
+
+**Noncontinuous बनाना:** 4 week rule को **छोटी अवधि** (जैसे **एक या दो हफ़्ते**) का इस्तेमाल करके noncontinuous बनाया जा सकता है, **position बंद करने** के लिए। यानी नई position शुरू करने के लिए 4 हफ़्ते का breakout चाहिए, पर विपरीत दिशा में एक या दो हफ़्ते का signal position बंद करने के लिए काफ़ी होगा। फिर trader नए 4 हफ़्ते के breakout तक market से बाहर रहेगा।
+
+**तर्क और फ़ायदे:** system का तर्क ठोस technical सिद्धांतों पर है। इसके signals यांत्रिक और साफ़ हैं। चूँकि यह trend-following है, यह लगभग **हर अहम trend के सही तरफ़ भागीदारी की गारंटी** देता है। यह "**मुनाफ़े को चलने दो, घाटे को छोटा काटो**" की कहावत का पालन करने के लिए बना है। यह तरीका **कम बार trade** करता है, इसलिए commission कम। और यह **computer के साथ या बिना** लागू हो सकता है।
+
+**मुख्य आलोचना** वही है जो सभी trend-following तरीकों पर होती है: यह **tops या bottoms नहीं पकड़ता**। पर कौन सा trend-following system पकड़ता है? **याद रखने की बात:** 4 week rule कम से कम ज़्यादातर दूसरे trend-following systems जितना अच्छा और कई से बेहतर चलता है, और **अविश्वसनीय सरलता** का अतिरिक्त फ़ायदा देता है।
+
+### 4 Week Rule में समायोजन
+मूल रूप में यहाँ चर्चा है, पर कई समायोजन और सुधार संभव हैं।
+- नियम को trading system की तरह इस्तेमाल करना ज़रूरी नहीं। **Weekly signals** को सिर्फ़ breakouts और trend reversals पहचानने के लिए एक और technical indicator की तरह लिया जा सकता है।
+- Weekly breakouts दूसरी तकनीकों (जैसे moving average crossovers) के लिए **पुष्टि करने वाले filter** की तरह काम कर सकते हैं। **एक या दो हफ़्ते के नियम बेहतरीन filter** हैं। Moving average crossover signal की पुष्टि उसी दिशा में दो हफ़्ते के breakout से की जा सकती है, तभी market position ली जाए।
+
+### संवेदनशीलता के लिए अवधि छोटी या लंबी करना
+जोखिम प्रबंधन और संवेदनशीलता के हित में अवधि बढ़ाई या घटाई जा सकती है।
+- **छोटा करना (ज़्यादा संवेदनशील):** ऊँचे दाम वाले market में जहाँ prices तेज़ चढ़ रहे हों, छोटी अवधि चुनी जा सकती है। मान लें 4 हफ़्ते के upside breakout पर long ली और protective stop पिछले 2 हफ़्ते के low के ठीक नीचे रखा। अगर market तेज़ी से चढ़ चुका हो और trader position पर **कसा हुआ protective stop** लगाना चाहे, तो **एक हफ़्ते का stopout point** इस्तेमाल हो सकता है।
+- **लंबा करना:** trading range वाली स्थिति में, जहाँ trend trader किसी अहम trend signal तक किनारे रहना पसंद करेगा, अवधि **8 हफ़्ते** की जा सकती है। इससे छोटी अवधि के और समय से पहले के trend signals पर positions लेने से बचाव होता है।
+
+### 4 Week Rule और Cycles
+पहले monthly cycle की अहमियत बताई गई थी। **4 हफ़्ते या 20 दिन का trading cycle** सभी markets को प्रभावित करने वाला प्रमुख cycle है। यह समझा सकता है कि 4 हफ़्ते की अवधि इतनी सफल क्यों रही। नोट करें कि 1, 2 और 8 हफ़्ते के नियमों का भी ज़िक्र हुआ।
+
+Cyclic विश्लेषण का **harmonics** का सिद्धांत कहता है कि हर cycle अपने पड़ोसी cycles (अगले लंबे और अगले छोटे) से **2 के गुणक** से जुड़ा है। पहले moving averages की चर्चा में monthly cycle और harmonics ने 5, 10, 20 और 40 day औसतों की लोकप्रियता समझाई थी। यही समय-अवधियाँ weekly दुनिया में भी लागू होती हैं: रोज़ की संख्याओं को weekly अवधियों में बदलें तो **1, 2, 4 और 8 हफ़्ते**।
+
+इसलिए 4 week rule में समायोजन तब सबसे अच्छे काम करते लगते हैं जब शुरुआती संख्या (4) को **2 से भाग या गुणा** किया जाए। अवधि छोटी करनी हो तो **4 से 2**; और छोटी चाहिए तो **2 से 1**। लंबी करनी हो तो **4 से 8**। चूँकि यह तरीका price और समय को मिलाता है, इसलिए harmonics के cyclic सिद्धांत के महत्वपूर्ण भूमिका निभाने में कोई कारण नहीं। किसी weekly parameter को 2 से भाग देकर घटाना या दोगुना करके बढ़ाना, उसके पीछे **cycle का तर्क** है।
+
+4 week rule एक **सरल breakout system** है। मूल system को **एक या दो हफ़्ते की छोटी अवधि** के उपयोग से (position बंद करने के लिए) बदला जा सकता है। उपयोगकर्ता को ज़्यादा संवेदनशील system चाहिए तो entry signals के लिए **2 हफ़्ते** की अवधि हो सकती है। चूँकि यह नियम सरल रहने के लिए बना है, इसे उसी स्तर पर रखना सबसे अच्छा है।
+
+> **4 week rule सरल है, पर काम करता है।**
+
+### Price Channels
+Charting packages **price channels** plot करने देते हैं: मौजूदा prices के ऊपर और नीचे की रेखाएँ, ताकि channel breakouts पहचाने जा सकें। Price channels **daily, weekly या monthly** charts पर इस्तेमाल हो सकते हैं।
+
+[Figure 9.11: Treasury Bond futures, 20 day (4 week) channel](charts/murphy-ch9-p219.png): prices के **ऊपरी channel के ऊपर close** होने पर buy signal मिला (गोले में)। Signal उलटने के लिए prices को **निचले channel के नीचे close** होना पड़ेगा।
+[Figure 9.12: S&P 500, 4 month channel (monthly)](charts/murphy-ch9-p220.png): 1995 की शुरुआत में prices ने ऊपरी channel पार किया (गोले में) और buy signal दिया, जो **3 साल बाद** भी लागू है। Sell signal के लिए निचली रेखा के नीचे close चाहिए।
+
+Channel breakout systems **trending markets में बेहद अच्छा** काम करते हैं और daily, weekly और monthly charts पर इस्तेमाल हो सकते हैं।
+
+## Optimize करें या नहीं?
+
+इस किताब के पहले संस्करण में **Merrill Lynch** के विस्तृत शोध के नतीजे थे, जिसने **1978-82** के futures markets पर computerized trading techniques की कई studies प्रकाशित की थीं। अलग-अलग moving average और channel breakout parameters का व्यापक परीक्षण करके हर futures market की सर्वोत्तम संभव combinations खोजी गईं। Merrill Lynch शोधकर्ताओं ने **हर market के लिए अलग optimized indicator values** निकालीं।
+
+ज़्यादातर charting packages systems और indicators को **optimize** करने देते हैं। सब markets में एक ही moving average इस्तेमाल करने के बजाय आप computer से कह सकते हैं कि उस market के लिए अतीत में **सबसे अच्छा चला** moving average (या combination) ढूँढे। यह daily और weekly breakout systems और किताब में बताए लगभग **सभी technical indicators** के लिए किया जा सकता है। Optimization technical parameters को बदलती market स्थितियों के अनुसार ढलने देता है।
+
+**बहस:** कुछ कहते हैं optimization उनके नतीजों में मदद करता है, कुछ कहते हैं नहीं। बहस का केंद्र यह है कि **data कैसे optimize किया जाता है।** शोधकर्ता ज़ोर देते हैं कि सही प्रक्रिया यह है कि **price data का सिर्फ़ एक हिस्सा** सर्वोत्तम parameters चुनने के लिए इस्तेमाल हो और **दूसरा हिस्सा** नतीजे परखने के लिए। Optimized parameters को **"out of sample"** price data पर परखने से यह सुनिश्चित होता है कि अंतिम नतीजे असली trading के अनुभव के ज़्यादा करीब होंगे।
+
+**लेखक की राय:** optimize करने का फ़ैसला **व्यक्तिगत** है। पर ज़्यादातर सबूत बताते हैं कि optimization **"Holy Grail" नहीं है** जैसा कुछ मानते हैं। मैं आम तौर पर सलाह देता हूँ कि सिर्फ़ **मुट्ठी भर markets** को follow करने वाले traders optimization के साथ प्रयोग करें। (Treasury Bonds या जर्मन mark के moving averages वही क्यों हों जो corn या cotton के?) **Stock market traders की बात अलग है:** हज़ारों stocks को follow करना optimization के ख़िलाफ़ तर्क है।
+
+> **कुछ ही markets में specialize करते हैं तो optimize करके देखें। कई markets को follow करने वाले generalist हैं तो सबके लिए वही technical parameters इस्तेमाल करें।**
+
+## सारांश
+
+कई विविधताएँ बताई गईं। थोड़ा सरल करते हैं:
+- ज़्यादातर technicians **दो moving averages का combination** इस्तेमाल करते हैं, और वे आम तौर पर **simple** औसत होते हैं। Exponential औसत लोकप्रिय हो गए हैं, पर **इसका कोई असली सबूत नहीं कि वे simple औसत से बेहतर काम करते हैं।**
+- Futures markets में सबसे आम **daily** combinations: **4 और 9, 9 और 18, 5 और 20, और 10 और 40**।
+- **Stock traders** **50 day (या 10 week)** औसत पर बहुत निर्भर हैं।
+- **लंबी अवधि** के stock market विश्लेषण में लोकप्रिय weekly औसत: **30 और 40 week** (या **200 day**)।
+- **Bollinger Bands** 20 day और 20 week औसत इस्तेमाल करते हैं। **20 week औसत** को daily charts पर **100 day** औसत से बदला जा सकता है, जो एक और उपयोगी moving average है।
+- **Channel breakout systems** trending markets में बेहद अच्छे चलते हैं और daily, weekly, monthly charts पर इस्तेमाल हो सकते हैं।
+
+## The Adaptive Moving Average
+
+Moving average की एक समस्या यह चुनना है कि **तेज़ (fast) औसत लें या धीमा (slow)**। एक trading range वाले market में बेहतर चल सकता है, दूसरा trending market में। इसका उत्तर एक नवीन तरीके में हो सकता है: **"adaptive moving average" (AMA)**।
+
+**Perry Kaufman** यह तकनीक अपनी किताब *Smarter Trading* में प्रस्तुत करते हैं। AMA की गति market में **noise (volatility)** के स्तर के अनुसार **अपने-आप समायोजित** होती है:
+- Market **sideways** चल रहा हो तो AMA **धीमे** चलता है।
+- Market **trend** में हो तो AMA **तेज़** चलता है।
+
+इससे बचाव होता है: trading range में तेज़ औसत (और ज़्यादा whipsaw) की समस्या, और trending market में ऐसे धीमे औसत की समस्या जो बाज़ार से बहुत पीछे रह जाए।
+
+Kaufman यह **Efficiency Ratio** बनाकर करते हैं, जो **price की दिशा की तुलना volatility के स्तर से** करता है:
+- Efficiency Ratio **ऊँचा** हो तो **volatility से ज़्यादा दिशा** है (तेज़ औसत के पक्ष में)।
+- Ratio **नीचा** हो तो **दिशा से ज़्यादा volatility** है (धीमे औसत के पक्ष में)।
+
+Efficiency Ratio को शामिल करके AMA ख़ुद को मौजूदा market के लिए सबसे उपयुक्त गति पर समायोजित करता है।
+
+## Moving Average के विकल्प
+
+Moving averages **हर समय** काम नहीं करते। वे market के **trending चरण** में सबसे अच्छा काम करते हैं। Trendless दौरों में, जब prices sideways चलती हैं, ज़्यादा मददगार नहीं। सौभाग्य से **एक और वर्ग का indicator** है जो इन निराशाजनक trading ranges में moving average से **कहीं बेहतर** चलता है: **oscillators**। अगले अध्याय में इन्हें समझाया जाएगा।
