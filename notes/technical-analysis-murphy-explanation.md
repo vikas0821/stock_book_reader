@@ -1953,3 +1953,377 @@ Efficiency Ratio को शामिल करके AMA ख़ुद को म
 ## Moving Average के विकल्प
 
 Moving averages **हर समय** काम नहीं करते। वे market के **trending चरण** में सबसे अच्छा काम करते हैं। Trendless दौरों में, जब prices sideways चलती हैं, ज़्यादा मददगार नहीं। सौभाग्य से **एक और वर्ग का indicator** है जो इन निराशाजनक trading ranges में moving average से **कहीं बेहतर** चलता है: **oscillators**। अगले अध्याय में इन्हें समझाया जाएगा।
+
+
+---
+
+# अध्याय 10: Oscillators and Contrary Opinion
+(किताब पन्ने 225-263, PDF पन्ने 253-291)
+
+## परिचय
+
+इस अध्याय में trend-following तरीकों का एक विकल्प आता है: **oscillator**। Oscillator उन **nontrending markets** में बहुत उपयोगी है जहाँ prices एक सपाट price band या **trading range** में घटती-बढ़ती हैं। ऐसे माहौल में ज़्यादातर trend-following systems अच्छा काम नहीं करते। Oscillator technical trader को ऐसा औज़ार देता है जिससे वह इन बीच-बीच के sideways और trendless दौरों में भी मुनाफ़ा कमा सके।
+
+पर oscillator की क़ीमत सिर्फ़ सपाट trading range तक सीमित नहीं है। **Trending दौर में** price charts के साथ इस्तेमाल करने पर यह trader को **छोटी अवधि के market extremes** (जिन्हें आम तौर पर **overbought** या **oversold** कहते हैं) के प्रति सचेत करने वाला बहुत कीमती साथी बन जाता है। Oscillator यह भी चेतावनी दे सकता है कि कोई trend **momentum खो रहा है**, उससे पहले कि वह स्थिति price action में ही दिखे। कुछ **divergences** दिखाकर oscillator संकेत दे सकता है कि trend पूरा होने के क़रीब है।
+
+**क्रम:** पहले यह कि oscillator क्या है और उसके बनने और पढ़ने का आधार क्या है; फिर **momentum** का अर्थ और market forecasting के लिए उसके मतलब; फिर कुछ आम oscillator तकनीकें, बहुत सरल से जटिल की ओर; फिर **divergence** का महत्वपूर्ण सवाल; oscillator विश्लेषण को market cycles से जोड़ने का महत्व; और अंत में oscillators को किसी market के कुल technical analysis का हिस्सा कैसे बनाएँ। आख़िर में **Contrary Opinion** की भूमिका और उसे market विश्लेषण और trading में कैसे शामिल करें।
+
+## Oscillator का इस्तेमाल Trend के साथ
+
+Oscillator सिर्फ़ **secondary indicator** है, इस अर्थ में कि इसे बुनियादी trend विश्लेषण के **अधीन** रखना चाहिए। पूरे अध्याय में बार-बार ज़ोर आएगा कि **overriding market trend की दिशा में trade** करना कितना ज़रूरी है। यह भी याद रखें कि कुछ समय oscillator ज़्यादा उपयोगी होते हैं, कुछ समय कम:
+- **अहम चालों की शुरुआत के पास** oscillator विश्लेषण ज़्यादा मददगार नहीं है।
+- **Market चालों के अंत के पास** oscillator बेहद कीमती हो जाते हैं।
+
+### Oscillators की व्याख्या
+Momentum oscillators बनाने के कई तरीके हैं, पर वास्तविक व्याख्या एक से दूसरे में बहुत कम बदलती है। ज़्यादातर oscillators एक-दूसरे से मिलते-जुलते दिखते हैं। ये price chart के **नीचे** plot होते हैं और एक **सपाट क्षैतिज पट्टी** जैसे दिखते हैं। Prices चाहे ऊपर, नीचे या sideways चलें, oscillator की पट्टी मूलतः सपाट रहती है। पर oscillator की **peaks और troughs** price chart की peaks और troughs से मेल खाती हैं।
+
+Oscillators में एक **मध्य रेखा (midpoint line)** होती है जो क्षैतिज दायरे को ऊपरी और निचले दो आधे हिस्सों में बाँटती है। उपयोग किए गए सूत्र के अनुसार यह आम तौर पर **zero line** होती है। कुछ oscillators की 0 से 100 तक की ऊपरी और निचली सीमाएँ भी होती हैं।
+
+### व्याख्या के सामान्य नियम
+- Oscillator पट्टी के ऊपरी या निचले छोर पर **चरम मान** तक पहुँचे, तो यह संकेत है कि मौजूदा price चाल **बहुत दूर और बहुत तेज़** चली गई है और किसी तरह के **correction या consolidation** की ज़रूरत है।
+- सामान्य नियम: oscillator रेखा पट्टी के **निचले सिरे** पर हो तो खरीदना चाहिए, और **ऊपरी सिरे** पर हो तो बेचना।
+- **मध्य रेखा का पार होना** अक्सर buy और sell signals बनाने में इस्तेमाल होता है।
+
+### Oscillator के तीन सबसे महत्वपूर्ण उपयोग
+1. Oscillator तब सबसे उपयोगी है जब उसका मान अपनी सीमाओं के **ऊपरी या निचले छोर के पास चरम** तक पहुँचे। Market को ऊपरी चरम के पास **overbought** और निचले चरम के पास **oversold** कहते हैं। यह चेतावनी है कि price trend **overextended और असुरक्षित** है।
+2. जब oscillator चरम स्थिति में हो और उसके तथा price action के बीच **divergence** हो, तो यह आम तौर पर एक **महत्वपूर्ण चेतावनी** है।
+3. **Zero (या मध्य) रेखा का पार होना** price trend की दिशा में महत्वपूर्ण trading signals दे सकता है।
+
+## Momentum मापना
+
+**Momentum** की अवधारणा oscillator विश्लेषण का सबसे बुनियादी प्रयोग है। Momentum **price changes की गति (velocity)** नापता है, वास्तविक price स्तरों को नहीं। Market momentum एक निश्चित समय अंतराल के लिए लगातार price अंतर लेकर नापा जाता है।
+
+**10 day momentum line** बनाने के लिए बस आख़िरी closing price में से **10 दिन पहले का closing price घटाएँ**। इस धनात्मक या ऋणात्मक मान को zero line के आसपास plot करें।
+
+> **M = V − Vx**
+> (V = ताज़ा closing price, Vx = x दिन पहले का closing price)
+
+- ताज़ा close 10 दिन पहले के close से **ऊँचा** है (prices चढ़े हैं) तो zero line के **ऊपर** धनात्मक मान।
+- ताज़ा close 10 दिन पहले से **नीचे** है (prices गिरे हैं) तो zero line के **नीचे** ऋणात्मक मान।
+
+10 day momentum आम तौर पर इस्तेमाल होने वाली अवधि है (कारण आगे बताए गए हैं), पर कोई भी अवधि ली जा सकती है। **छोटी अवधि** (जैसे 5 day) ज़्यादा संवेदनशील रेखा और ज़्यादा स्पष्ट दोलन देती है। **लंबी अवधि** (जैसे 40 day) बहुत ज़्यादा **चिकनी** रेखा बनाती है जिसमें दोलन कम volatile होते हैं।
+
+[Figure 10.1a](charts/murphy-ch10-p228.png): 10 day momentum रेखा zero line के आसपास घटती-बढ़ती है। Zero line से बहुत ऊपर के मान **overbought**, और बहुत नीचे के मान **oversold**। Momentum को market के trend के साथ मिलाकर इस्तेमाल करना चाहिए।
+[Figure 10.1b](charts/murphy-ch10-p229.png): 10 और 40 day momentum रेखाओं की तुलना। लंबा रूप बड़े market turns पकड़ने में ज़्यादा मददगार है (गोलों में)।
+
+### Momentum चढ़ने और उतरने की दर नापता है
+Momentum indicator असल में क्या नाप रहा है? किसी निश्चित अवधि के price अंतर plot करके chartist **चढ़ाई या उतराई की दर** का अध्ययन कर रहा है।
+
+- Prices चढ़ रहे हों और momentum रेखा zero line के **ऊपर और चढ़ती** हो, तो uptrend **तेज़ हो रहा है (accelerating)**।
+- ऊपर की ओर झुकी momentum रेखा **सपाट** होने लगे, तो मतलब आख़िरी closes से मिल रहे नए लाभ 10 दिन पहले के लाभ जितने ही हैं। Prices अब भी चढ़ रहे हो सकते हैं, पर चढ़ाई की गति (velocity) स्थिर हो गई है।
+- Momentum रेखा zero line की ओर **गिरने** लगे, तो prices का uptrend अब भी बना है, पर **घटती दर** से। Uptrend momentum खो रहा है।
+- Momentum रेखा zero line के **नीचे** चली जाए, तो आख़िरी 10 day का close 10 दिन पहले के close से नीचे है और **near term downtrend** चल रहा है। (संयोग से 10 day moving average भी गिरने लगा होगा।)
+- Momentum zero line से और नीचे जाता रहे तो downtrend **momentum पकड़ता** है। **जब रेखा फिर चढ़ने लगे**, तभी analyst जानता है कि downtrend की गति **घट रही है**।
+
+**याद रखें:** momentum दो समय अंतरालों के बीच के price **अंतर** नापता है। रेखा के चढ़ने के लिए आख़िरी दिन के close का लाभ 10 दिन पहले के लाभ से **ज़्यादा** होना चाहिए। Prices सिर्फ़ उतना ही चढ़ें जितना 10 दिन पहले चढ़े थे तो momentum रेखा **सपाट** रहेगी। अगर आख़िरी लाभ 10 दिन पहले के लाभ से कम हो, तो prices चढ़ रहे होने पर भी momentum रेखा **गिरने** लगती है। इसी तरह momentum रेखा मौजूदा चढ़ाई या उतराई की **तेज़ी या धीमेपन (acceleration या deceleration)** को नापती है।
+
+### Momentum रेखा price action से आगे चलती है
+अपनी बनावट के कारण momentum रेखा हमेशा price चाल से **एक कदम आगे** रहती है। यह prices की चढ़ाई या गिरावट का नेतृत्व करती है, फिर मौजूदा price trend के जारी रहने के दौरान सपाट हो जाती है, और जब prices सपाट होने लगते हैं तब यह उलटी दिशा में चलना शुरू कर देती है।
+
+### Zero line का पार होना trading signal की तरह
+Momentum chart में **zero line** होती है। कई technicians zero line के पार होने से buy और sell signals बनाते हैं: **zero line के ऊपर पार होना buy signal, नीचे पार होना sell signal।**
+
+> **फिर से ज़ोर:** बुनियादी trend विश्लेषण अब भी सर्वोपरि है। Oscillator विश्लेषण को प्रचलित market trend के ख़िलाफ़ trade करने का बहाना नहीं बनना चाहिए। **Buy positions सिर्फ़ तभी** zero line के ऊपर पार होने पर लेनी चाहिए जब market trend ऊपर हो। **Short positions** zero line के नीचे पार होने पर तभी, जब price trend नीचे हो।
+
+[Figure 10.2a](charts/murphy-ch10-p231.png): momentum chart की trendlines price chart की trendlines से **पहले** टूटती हैं। Momentum indicator की क़ीमत यह है कि वह market से पहले मुड़ता है, इसलिए यह **leading indicator** है।
+[Figure 10.2b](charts/murphy-ch10-p232.png): कुछ traders zero line के ऊपर पार होना buy और नीचे पार होना sell मानते हैं (गोलों में)। Trend बदलावों की पुष्टि के लिए moving average मददगार है। Momentum रेखा price से पहले peak बना गई (तीरों पर)।
+
+### ऊपरी और निचली सीमा की ज़रूरत
+यहाँ बताई गई momentum रेखा की एक समस्या **निश्चित ऊपरी और निचली सीमा का अभाव** है। पहले कहा गया था कि oscillator विश्लेषण का एक बड़ा मूल्य यह तय कर पाना है कि markets कब चरम क्षेत्रों में हैं। पर momentum रेखा पर "कितना ऊँचा बहुत ऊँचा" और "कितना नीचा बहुत नीचा"?
+
+सबसे सरल समाधान **दृश्य निरीक्षण (visual inspection)** है: chart पर momentum रेखा का पिछला इतिहास देखें और ऊपरी और निचली सीमाओं पर **क्षैतिज रेखाएँ** खींचें। इन रेखाओं को समय-समय पर, ख़ासकर अहम trend बदलावों के बाद, **समायोजित** करना होगा। पर यह बाहरी चरम पहचानने का सबसे सरल और शायद सबसे प्रभावी तरीका है।
+
+[Figure 10.3](charts/murphy-ch10-p233.png): दृश्य निरीक्षण से analyst हर market के लिए उपयुक्त ऊपरी और निचली momentum सीमाएँ ढूँढ सकता है (क्षैतिज रेखाएँ)।
+[Figure 10.4](charts/murphy-ch10-p233.png): Treasury Bonds के weekly chart पर **13 week momentum** रेखा। तीर momentum extremes से turning points दिखाते हैं। हर बड़े turn (बिंदु 1, 2 और 3) पर momentum रेखा ने price से **पहले** दिशा बदली।
+
+## Rate of Change (ROC) मापना
+
+**Rate of change** नापने के लिए ताज़ा closing price और अतीत के किसी दिन के price का **अनुपात** (ratio) बनाया जाता है। 10 day rate of change oscillator के लिए ताज़ा closing price को 10 दिन पहले के close से **भाग** दिया जाता है:
+
+> **Rate of change = 100 × (V / Vx)**
+> (V = ताज़ा close, Vx = x दिन पहले का close)
+
+इस मामले में **100 की रेखा मध्य रेखा** बनती है। ताज़ा price 10 दिन पहले के price से ऊँचा है (prices चढ़ रहे हैं), तो rate of change का मान **100 से ऊपर**; आख़िरी close 10 दिन पहले के नीचे हो तो अनुपात **100 से नीचे**। (Charting software कभी-कभी momentum और rate of change के इन सूत्रों के रूपांतर इस्तेमाल करता है। बनाने की तकनीकें अलग हो सकती हैं, पर **व्याख्या वही रहती है।**)
+
+## दो Moving Averages से Oscillator बनाना
+
+अध्याय 9 में दो moving averages से buy-sell signals बनाने की बात हुई थी: छोटे औसत का लंबे औसत के ऊपर या नीचे पार होना क्रमशः buy और sell signal देता है। तब यह भी कहा गया था कि इन दोहरे औसत संयोजनों से **oscillator charts** भी बन सकते हैं। यह दोनों औसतों के **अंतर को histogram** के रूप में plot करके किया जाता है। ये histogram bars केंद्रित zero line के आसपास धन या ऋण मान के रूप में दिखते हैं।
+
+इस तरह के oscillator के **तीन उपयोग**:
+1. **Divergences** पहचानने में मदद।
+2. लंबी अवधि के trend से **छोटी अवधि के विचलन** पहचानने में मदद, जब छोटा औसत लंबे औसत से बहुत दूर ऊपर या नीचे चला जाए।
+3. दोनों moving averages के **crossings** ठीक-ठीक पकड़ना, जो तब होते हैं जब oscillator zero line पार करता है।
+
+छोटे औसत को लंबे औसत से भाग दिया जाता है (दोनों ही मामलों में छोटा औसत लंबे औसत के आसपास दोलन करता है, जो असल में zero line है)। अगर छोटा औसत लंबे से ऊपर है तो oscillator **धनात्मक**; छोटा औसत लंबे से नीचे हो तो **ऋणात्मक** मान।
+
+जब दोनों moving average रेखाएँ बहुत दूर चली जाएँ, तो **market extreme** बनता है, जो trend में **ठहराव** की माँग करता है। अक्सर trend तब तक रुका रहता है जब तक छोटी औसत रेखा वापस लंबी की ओर न आ जाए। जब छोटी रेखा लंबी के पास पहुँचे, तो **महत्वपूर्ण बिंदु** आता है:
+- **Uptrend में:** छोटी रेखा नीचे लौटकर लंबे औसत तक आती है, पर वहाँ से **उछलनी** चाहिए। यह आम तौर पर **आदर्श खरीद क्षेत्र** है, मानो up trendline की परीक्षा हो रही हो। अगर छोटा औसत लंबे औसत के नीचे पार हो जाए तो **trend reversal** का संकेत।
+- **Downtrend में:** छोटे औसत का लंबे तक चढ़ना आम तौर पर आदर्श बिक्री क्षेत्र है, जब तक लंबी रेखा पार न हो जाए, जिस स्थिति में trend reversal signal दर्ज होगा।
+
+इस तरह दोनों औसतों के बीच का संबंध न सिर्फ़ उत्कृष्ट **trend-following system** के रूप में, बल्कि छोटी अवधि की **overbought और oversold** स्थितियाँ पहचानने में भी उपयोगी है।
+
+- [Figure 10.5](charts/murphy-ch10-p235.png): S&P 500 पर 9 और 18 day औसत का अंतर। Histogram रेखाएँ दोनों औसतों का अंतर नापती हैं। Zero line के ऊपर और नीचे पार होना buy और sell signals देता है (तीरों पर)। ध्यान दें कि histogram **असल signals से बहुत पहले** मुड़ता है (गोलों में)।
+- [Figure 10.6](charts/murphy-ch10-p236.png): 10 और 50 day औसतों का histogram। Histogram **zero line crossover से काफ़ी पहले** मुड़ता है। Uptrend में histogram zero line पर **support** पाकर फिर ऊपर मुड़ेगा (तीसरा तीर)।
+- [Figure 10.7](charts/murphy-ch10-p237.png): Semiconductor Index के दो weekly औसतों का अंतर। Histogram नई price trend की दिशा में **असली zero line crossing से हफ़्तों पहले** मुड़ा। ध्यान दें कि overbought और oversold स्तर कितनी आसानी से दिखते हैं।
+
+## Commodity Channel Index (CCI)
+
+किसी oscillator को एक **स्थिर भाजक (constant divisor)** से मानों को भाग देकर **normalize** किया जा सकता है। **Donald R. Lambert** ने अपने Commodity Channel Index (CCI) के निर्माण में **मौजूदा price की तुलना चुनी हुई समय-अवधि (आम तौर पर 20 दिन) के moving average से** की। फिर वे **mean deviation** पर आधारित भाजक से oscillator के मानों को normalize करते हैं। नतीजतन CCI ऊपर **+100** से नीचे **−100** के एक स्थिर दायरे में घटता-बढ़ता है। Lambert ने सिफ़ारिश की कि जिन markets में **मान +100 से ऊपर** हो वहाँ long positions ली जाएँ, और जिन markets में CCI **−100 से नीचे** हो वे short sales के उम्मीदवार हैं।
+
+पर लगता है कि ज़्यादातर chartists CCI को सिर्फ़ **overbought/oversold oscillator** की तरह इस्तेमाल करते हैं। इस रूप में **+100 से ऊपर के मान overbought** और **−100 से नीचे के oversold** माने जाते हैं। यद्यपि CCI मूलतः commodities के लिए बना था, यह stock index futures और S&P 100 (OEX) जैसे options की trading में भी इस्तेमाल होता है। 20 दिन आम default मान है, पर उपयोगकर्ता संवेदनशीलता समायोजित करने के लिए संख्या बदल सकता है।
+
+- [Figure 10.8: 20 day CCI](charts/murphy-ch10-p238.png): इस indicator का मूल उद्देश्य था +100 के ऊपर की चालों पर **खरीदना** और −100 से नीचे की चालों पर **बेचना**, जैसा यहाँ दिखा।
+- [Figure 10.9: CCI, S&P 100](charts/murphy-ch10-p239.png): CCI stock indexes पर भी लग सकता है और किसी भी दूसरे oscillator की तरह market extremes नापने के लिए इस्तेमाल हो सकता है। ध्यान दें कि CCI हर top और bottom पर price से **पहले** मुड़ता है। Default अवधि 20 दिन है।
+
+## Relative Strength Index (RSI)
+
+**RSI** **J. Welles Wilder, Jr.** ने विकसित किया और अपनी 1978 की किताब *New Concepts in Technical Trading Systems* में प्रस्तुत किया। यहाँ सिर्फ़ मुख्य बिंदु हैं; ज़्यादा गहराई के लिए Wilder का मूल काम पढ़ने की सलाह है। यह oscillator traders में इतना लोकप्रिय है कि इसी का इस्तेमाल oscillator विश्लेषण के ज़्यादातर सिद्धांत समझाने के लिए होगा।
+
+Wilder बताते हैं कि momentum रेखा (price अंतरों से) बनाने की दो बड़ी समस्याओं में से एक **अनियमित चाल** है, जो अक्सर बाहर निकलते हुए मानों में तीखे बदलावों से होती है। 10 दिन पहले की कोई तीखी बढ़त या गिरावट (10 day momentum के मामले में) momentum रेखा में अचानक बदलाव ला सकती है, भले ही मौजूदा prices में बहुत कम बदलाव हो। इसलिए कुछ **smoothing** चाहिए। **दूसरी समस्या** तुलना के लिए **स्थिर दायरे** की ज़रूरत है। **RSI का सूत्र** दोनों काम करता है: smoothing देता है और **0 से 100** का स्थिर ऊर्ध्वाधर दायरा बनाकर दूसरी समस्या भी हल करता है।
+
+**"Relative strength" शब्द असल में एक misnomer (भ्रामक नाम) है** और अक्सर उन लोगों में भ्रम पैदा करता है जो stock market विश्लेषण में इस शब्द से परिचित हैं। **Relative strength** आम तौर पर **दो अलग इकाइयों की तुलना** करने वाली अनुपात रेखा होती है। किसी stock या industry group का S&P 500 Index से अनुपात अलग-अलग stocks या industry groups को एक वस्तुनिष्ठ benchmark के विरुद्ध आँकने का तरीका है। (आगे किताब में दिखाया जाएगा कि relative strength या ratio विश्लेषण कितना उपयोगी है।) Wilder का Relative Strength Index अलग इकाइयों के बीच सापेक्ष ताक़त नहीं नापता, इसलिए नाम कुछ भ्रामक है। फिर भी RSI अनियमित चाल की समस्या और स्थिर ऊपरी-निचली सीमा की ज़रूरत हल करता है।
+
+**सूत्र:**
+
+> **RSI = 100 − [100 / (1 + RS)]**
+> **RS = (x दिनों के up closes का औसत) / (x दिनों के down closes का औसत)**
+
+गणना में **14 दिन** लिए जाते हैं (weekly charts के लिए 14 हफ़्ते)। औसत up मान निकालने के लिए 14 दिनों में **up days पर कमाए गए कुल points** जोड़कर 14 से भाग दें। औसत down मान निकालने के लिए 14 दिनों में **down days में खोए कुल points** जोड़कर 14 से भाग दें। फिर **RS = up औसत ÷ down औसत**। उस RS मान को RSI के सूत्र में डालें। दिनों की संख्या x का मान बदलकर आसानी से बदली जा सकती है।
+
+Wilder ने मूल रूप से **14 day** अवधि इस्तेमाल की।
+
+> **अवधि जितनी छोटी, oscillator उतना संवेदनशील और उसका आयाम (amplitude) उतना चौड़ा।**
+
+RSI तब सबसे अच्छा काम करता है जब उसके दोलन ऊपरी और निचले extremes तक पहुँचें। इसलिए अगर कोई बहुत छोटी अवधि का trader है और oscillator के उतार-चढ़ाव ज़्यादा स्पष्ट चाहता है, तो **अवधि घटाई** जा सकती है। Oscillator को ज़्यादा चिकना और कम आयाम वाला बनाने के लिए **अवधि बढ़ाई** जाती है। इसलिए 9 day oscillator का आयाम मूल 14 day से ज़्यादा है। यद्यपि 9 और 14 दिन सबसे आम हैं, technicians दूसरी अवधियों के साथ प्रयोग करते हैं: कुछ 5 या 7 दिन जैसी छोटी अवधि लेते हैं (RSI रेखा की volatility बढ़ाने के लिए); कुछ 21 या 28 दिन लेते हैं (RSI signals को smooth करने के लिए)।
+
+- [Figure 10.10: 14 day RSI](charts/murphy-ch10-p241.png): 70 के ऊपर overbought और 30 के नीचे oversold। यह chart अक्टूबर में S&P 100 को oversold और फरवरी में overbought दिखाता है।
+- [Figure 10.11: 14 बनाम 7 day RSI](charts/murphy-ch10-p242.png): अवधि छोटी करके RSI का आयाम चौड़ा किया जा सकता है। 7 day RSI बाहरी extremes तक 14 day RSI से **ज़्यादा बार** पहुँचता है, इसलिए छोटी अवधि के traders के लिए ज़्यादा उपयोगी।
+
+### RSI की व्याख्या
+RSI 0 से 100 के ऊर्ध्वाधर पैमाने पर plot होता है। **70 के ऊपर की चालें overbought** मानी जाती हैं; **oversold स्थिति 30 के नीचे** की चाल है। Bull और bear markets में होने वाले बदलाव के कारण **bull market में overbought स्तर आम तौर पर 80** और **bear market में oversold स्तर 20** बन जाता है।
+
+**"Failure swings"** (Wilder के शब्द में) तब होते हैं जब RSI 70 के ऊपर या 30 के नीचे हो:
+- **Top failure swing:** uptrend में RSI की peak (70 से ऊपर) पिछली peak से ऊपर **नहीं जा पाती**, और फिर पिछली trough नीचे की ओर टूट जाती है।
+- **Bottom failure swing:** downtrend में RSI (30 के नीचे) नया low **नहीं बना पाता**, और फिर पिछली peak को पार कर लेता है।
+
+- [Figure 10.12a: bottom failure swing](charts/murphy-ch10-p243.png): RSI की दूसरी trough (बिंदु 2) पहली (बिंदु 1) से ऊँची है जबकि वह 30 के नीचे है और prices अब भी गिर रहे हैं। RSI की peak (बिंदु 3) के ऊपर पार होने से bottom का संकेत मिलता है।
+- [Figure 10.12b: top failure swing](charts/murphy-ch10-p243.png): दूसरी peak (2) पहली (1) से नीची है जबकि RSI 70 के ऊपर है और prices अब भी चढ़ रहे हैं। बीच की trough (बिंदु 3) के नीचे RSI रेखा के टूटने से top का संकेत।
+
+**Divergence:** जब RSI 70 से ऊपर या 30 से नीचे हो और RSI तथा price रेखा के बीच divergence हो, तो यह **गंभीर चेतावनी** है जिस पर ध्यान देना चाहिए। Wilder स्वयं divergence को **"Relative Strength Index की सबसे सूचक विशेषता"** मानते हैं।
+
+RSI के trend में बदलाव पहचानने के लिए **trendline विश्लेषण** इस्तेमाल हो सकता है। इसी मक़सद के लिए **moving averages** भी लग सकते हैं।
+
+[Figure 10.13](charts/murphy-ch10-p244.png): trendlines RSI रेखा पर बहुत प्रभावी ढंग से काम करती हैं। इस chart पर दो RSI trendlines का टूटना समय पर buy और sell signals दे गया (तीरों पर)।
+
+### लेखक का अपना अनुभव
+RSI के साथ मेरे व्यक्तिगत अनुभव में इसका सबसे बड़ा मूल्य **failure swings या divergences** में है जो RSI के **70 के ऊपर या 30 के नीचे** होने पर बनते हैं।
+
+एक और महत्वपूर्ण बिंदु: **कोई भी मज़बूत trend, ऊपर या नीचे, आम तौर पर price action में स्पष्ट होने से पहले oscillator का चरम मान बना देता है, और उसे ज़्यादा लंबे समय तक वहीं रखता है।** ऐसे मामलों में दावे कि market overbought या oversold है, आम तौर पर **समय से पहले** होते हैं और किसी फ़ायदेमंद trend से **जल्दी निकल जाने** का कारण बन सकते हैं। मज़बूत uptrends में overbought markets कुछ समय तक overbought रह सकते हैं। सिर्फ़ इसलिए कि oscillator ऊपरी क्षेत्र में चला गया है, long position बेच देने का (या इससे भी बुरा, मज़बूत uptrend में short जाने का) पर्याप्त कारण नहीं है।
+
+> **Overbought या oversold क्षेत्र में पहली चाल आम तौर पर सिर्फ़ एक चेतावनी है। ध्यान देने वाला संकेत oscillator की "danger zone" में दूसरी चाल है।**
+
+अगर दूसरी चाल price की चाल को नए highs या नए lows पर **पुष्ट नहीं करती** (oscillator पर double top या bottom बनाकर), तो संभावित divergence मौजूद है। उस बिंदु पर मौजूदा positions की रक्षा के लिए कुछ रक्षात्मक कदम उठाए जा सकते हैं। Oscillator उलटी दिशा में चलकर पिछले high या low को तोड़ दे, तो divergence या failure swing **पुष्ट** हो जाता है।
+
+**50 का स्तर RSI का मध्य मान** है, और pullbacks के दौरान अक्सर **support** और bounces के दौरान **resistance** का काम करता है। कुछ traders RSI के 50 स्तर के ऊपर और नीचे पार होने को क्रमशः खरीद और बिक्री signal मानते हैं।
+
+## 70 और 30 रेखाओं से Signals बनाना
+
+Oscillator chart पर 70 और 30 मानों पर क्षैतिज रेखाएँ दिखती हैं। Traders अक्सर इन रेखाओं से buy और sell signals बनाते हैं। हमें पता है कि 30 के नीचे की चाल oversold की चेतावनी है। मान लें trader को लगता है कि कोई market bottom बनाने वाला है और वह खरीदारी का मौक़ा खोज रहा है। वह oscillator को 30 के नीचे गिरते देखता है। Oscillator के उस oversold क्षेत्र में किसी तरह का **divergence या double bottom** बन सकता है। उस बिंदु पर **30 रेखा के ऊपर वापस पार होना** कई traders **पुष्टि** मानते हैं कि oscillator का trend ऊपर मुड़ गया है। इसी तरह overbought market में **70 रेखा के नीचे वापस पार होना** अक्सर बिक्री signal की तरह इस्तेमाल हो सकता है।
+
+[Figure 10.14: Dow Utilities, monthly, 9 month RSI](charts/murphy-ch10-p246.png): RSI oscillator monthly charts पर भी इस्तेमाल हो सकता है। 1974 और 1994 के दो बड़े oversold buy signals देखें। RSI रेखा की overbought peaks ने utilities में अहम tops पहचानने में काफ़ी अच्छा काम किया।
+
+## Stochastics (K%D)
+
+**Stochastic** oscillator को **George Lane** (Investment Educators, Inc., Watseka, IL के अध्यक्ष) ने लोकप्रिय बनाया। यह इस अवलोकन पर आधारित है कि **जैसे-जैसे prices बढ़ते हैं, closing prices price range के ऊपरी छोर के पास बंद होने लगते हैं; और downtrends में closing prices range के निचले छोर के पास।** Stochastic Process में दो रेखाएँ इस्तेमाल होती हैं: **%K रेखा** और **%D रेखा**। **%D रेखा ज़्यादा महत्वपूर्ण** है और वही मुख्य signals देती है।
+
+इरादा यह तय करना है कि चुनी हुई समय-अवधि की price range के सापेक्ष **ताज़ा closing price कहाँ है।** इस oscillator में **14** सबसे आम अवधि है। K रेखा (दोनों में ज़्यादा संवेदनशील) का सूत्र:
+
+> **%K = 100 × [(C − L14) / (H14 − L14)]**
+> (C = ताज़ा close, L14 = पिछली 14 अवधियों का सबसे निचला low, H14 = उन्हीं अवधियों का सबसे ऊँचा high; 14 अवधियाँ दिन, हफ़्ते या महीने हो सकती हैं)
+
+यह सूत्र 0 से 100 के प्रतिशत पैमाने पर नापता है कि चुनी अवधि की कुल price range में closing price कहाँ है। **बहुत ऊँचा मान (80 से ऊपर)** closing price को range के **ऊपरी सिरे** के पास रखेगा, जबकि **नीचा मान (20 से नीचे)** range के **निचले सिरे** के पास।
+
+**दूसरी रेखा (%D)** %K रेखा का **3 अवधि का moving average** है। यह सूत्र **fast stochastics** का रूप देता है। %D का एक और 3 अवधि का औसत लेकर ज़्यादा चिकना रूप, **slow stochastics**, बनता है। ज़्यादातर traders अपने ज़्यादा भरोसेमंद signals के कारण **slow stochastics** इस्तेमाल करते हैं। (दूसरे smoothing से 3 रेखाएँ बनती हैं। Fast stochastics पहली 2 रेखाएँ इस्तेमाल करता है; slow stochastics आख़िरी 2।)
+
+ये सूत्र दो रेखाएँ बनाते हैं जो 0 से 100 के ऊर्ध्वाधर पैमाने पर दोलन करती हैं। **K रेखा तेज़ है, D रेखा धीमी।** ध्यान देने वाला मुख्य संकेत है **D रेखा और अंतर्निहित market के price के बीच divergence**, जब D रेखा overbought या oversold क्षेत्र में हो। ऊपरी और निचले extremes **80 और 20** के मान हैं।
+
+- **Bearish divergence:** D रेखा **80 से ऊपर** हो और दो गिरती peaks बनाए जबकि prices ऊँचे जाते रहें।
+- **Bullish divergence:** D रेखा **20 से नीचे** हो और दो चढ़ते troughs बनाए जबकि prices नीचे जाते रहें।
+- ये सब मौजूद हों तो असली buy या sell signal तब बनता है जब **तेज़ K रेखा धीमी D रेखा को पार करती है।**
+
+Stochastics के प्रयोग में और भी परिष्करण हैं, पर यह व्याख्या ज़रूरी बिंदु कवर करती है। ज़्यादा परिष्कार के बावजूद बुनियादी oscillator व्याख्या वही रहती है: **alert या set-up** तब मौजूद है जब %D रेखा चरम क्षेत्र में हो और price action से diverge कर रही हो। **असली signal** तब आता है जब D रेखा को तेज़ K रेखा पार करे।
+
+- [Figure 10.15: Treasury Bonds, weekly, 14 week](charts/murphy-ch10-p248.png): नीचे के तीर दो sell signals दिखाते हैं, जो तब हुए जब तेज़ %K रेखा 80 के ऊपर से धीमी %D रेखा के नीचे पार हुई। %K का %D के ऊपर पार होना, जब 20 से नीचे हो, buy signal है (ऊपर का तीर)।
+- [Figure 10.16](charts/murphy-ch10-p248.png): 14 week stochastics के 80 से ऊपर और 20 से नीचे के turns ने Treasury Bond market के बड़े turns का अनुमान लगाने में अच्छा काम किया। Stochastics charts 14 दिन, 14 हफ़्ते या 14 महीने के लिए बन सकते हैं।
+
+Stochastic oscillator **weekly और monthly charts** पर लंबी अवधि के परिप्रेक्ष्य के लिए इस्तेमाल हो सकता है। यह छोटी अवधि की trading के लिए **intraday charts** पर भी प्रभावी रूप से इस्तेमाल हो सकता है। **Daily और weekly stochastics को मिलाने का एक तरीका:** weekly signals से **market की दिशा** तय करें और daily signals से **timing**। Stochastics को **RSI के साथ मिलाना** भी अच्छा विचार है।
+
+[Figure 10.17](charts/murphy-ch10-p249.png): 14 week RSI और stochastics की तुलना। RSI रेखा कम volatile है और stochastics की तुलना में extremes तक **कम बार** पहुँचती है। **सबसे अच्छे signals तब बनते हैं जब दोनों oscillators overbought या oversold क्षेत्र में हों।**
+
+## Larry Williams %R
+
+**Larry Williams %R** भी इसी तरह की अवधारणा पर आधारित है: **ताज़ा close को दिनों की किसी दी गई संख्या की price range के सापेक्ष नापना।** आज के close को दी गई अवधि की range के **price high** में से घटाया जाता है और उस अंतर को उसी अवधि की **कुल range** से भाग दिया जाता है।
+
+Oscillator व्याख्या की पहले चर्चित अवधारणाएँ %R पर भी लागू होती हैं, और मुख्य कारक **overbought या oversold क्षेत्रों में divergences की मौजूदगी** हैं। चूँकि %R **high में से** घटाया जाता है, यह **stochastics का उल्टा (upside down)** दिखता है। इसे ठीक करने के लिए charting packages %R का **उल्टाया हुआ रूप** plot करते हैं।
+
+[Figure 10.18: Williams %R, 20 day](charts/murphy-ch10-p250.png): Larry Williams %R oscillator का इस्तेमाल दूसरे oscillators की तरह ही होता है। **80 के ऊपर या 20 के नीचे** की रीडिंग market extremes पहचानती हैं।
+
+## समय-अवधि का चुनाव Cycles से जुड़ा
+
+Oscillator की लंबाइयों को **अंतर्निहित market cycles** से जोड़ा जा सकता है। **Cycle की लंबाई का 1/2** समय-अवधि इस्तेमाल होती है। लोकप्रिय समय संख्याएँ **5, 10 और 20 day** हैं, जो **14, 28 और 56 calendar days** की अवधियों पर आधारित हैं। Wilder का RSI **14 day** इस्तेमाल करता है, जो 28 का **आधा** है।
+
+पिछले अध्याय में कुछ कारण चर्चा हुई थे कि 5, 10 और 20 की संख्याएँ moving average और oscillator सूत्रों में बार-बार क्यों आती हैं, इसलिए यहाँ दोहराया नहीं जाएगा। इतना कहना काफ़ी है कि **28 calendar days (20 trading days)** एक महत्वपूर्ण प्रमुख **monthly trading cycle** दर्शाते हैं, और दूसरी संख्याएँ उस monthly cycle से **harmonically** जुड़ी हैं। **10 day momentum और 14 day RSI** की लंबाइयों की लोकप्रियता बहुत हद तक **28 day trading cycle** पर आधारित है और वे उस प्रमुख trading cycle के मान का **आधा** नापती हैं। Cycles की महत्ता पर अध्याय 14 में लौटा जाएगा।
+
+## Trend की महत्ता
+
+इस अध्याय में oscillator का इस्तेमाल market विश्लेषण में **छोटी अवधि के overbought और oversold हालात** तय करने और संभावित divergences के प्रति traders को सचेत करने के लिए बताया गया। **शुरुआत momentum रेखा से हुई।** फिर rate of change (ROC) नापने का दूसरा तरीका (price अंतर के बजाय **price अनुपात**) बताया। फिर दिखाया कि दो moving averages की तुलना से **छोटी अवधि के extremes और crossovers** कैसे पकड़े जा सकते हैं। अंत में RSI और Stochastics देखे और विचार किया कि oscillators को **cycles से कैसे तालमेल** में लाएँ।
+
+**Divergence विश्लेषण oscillator का सबसे बड़ा मूल्य देता है।** पर पाठक को सचेत किया जाता है कि divergence विश्लेषण को इतना महत्व न दें कि बुनियादी **trend विश्लेषण नज़रअंदाज़** हो जाए।
+
+- **ज़्यादातर oscillator buy signals uptrends में सबसे अच्छे काम करते हैं और oscillator sell signals downtrends में सबसे ज़्यादा फ़ायदेमंद हैं।**
+- Market विश्लेषण शुरू करने की जगह हमेशा **सामान्य market trend** तय करना है। Trend ऊपर है तो **खरीद की रणनीति** उचित है। फिर oscillators market में प्रवेश की **timing** में मदद कर सकते हैं।
+  - Uptrend में market **oversold** हो तब खरीदें।
+  - Downtrend में market **overbought** हो तब short बेचें।
+  - या: बड़ा trend तेज़ी का हो तो momentum oscillator के **zero line के ऊपर वापस पार** होने पर खरीदें; मंदी के market में **zero line के नीचे पार** होने पर बेचें।
+
+**प्रमुख trend की दिशा में trade करने की महत्ता को ज़्यादा नहीं आँका जा सकता।** अकेले oscillators को बहुत ज़्यादा महत्व देने का ख़तरा divergence को **सामान्य trend के विरुद्ध trades शुरू करने का बहाना** बना लेने का प्रलोभन है। यह आम तौर पर **महँगा और दर्दनाक** अभ्यास साबित होता है। Oscillator, उपयोगी होने के बावजूद, कई औज़ारों में से सिर्फ़ **एक** है और उसे हमेशा बुनियादी trend विश्लेषण का **सहायक, विकल्प नहीं** मानकर इस्तेमाल करना चाहिए।
+
+## Oscillators कब सबसे उपयोगी
+
+कुछ समय oscillators दूसरों से ज़्यादा उपयोगी होते हैं।
+
+**Choppy market के दौर में**, जब prices हफ़्तों या महीनों sideways चलती हैं, oscillators price चाल को **बहुत नज़दीकी से** ट्रैक करते हैं: price chart की peaks-troughs oscillator की peaks-troughs से लगभग ठीक-ठीक मेल खाती हैं। दोनों sideways चल रहे हैं, इसलिए बहुत एक जैसे दिखते हैं।
+
+फिर किसी बिंदु पर price **breakout** होता है और नया uptrend या downtrend शुरू होता है। अपने स्वभाव से oscillator breakout के समय पहले से **चरम स्थिति** में है: breakout ऊपर की ओर हो तो oscillator पहले से overbought; नीचे की ओर breakout के साथ आम तौर पर oversold रीडिंग। Trader दुविधा में: क्या overbought oscillator रीडिंग के सामने तेज़ी वाले breakout पर खरीदें? क्या oversold बाज़ार में नीचे वाले breakout पर बेचें?
+
+> **ऐसे मामलों में फ़िलहाल oscillator को नज़रअंदाज़ करना और ली गई position रखना सबसे अच्छा है।**
+
+कारण: किसी अहम breakout के बाद **नए trend की शुरुआती अवस्थाओं में** oscillators अक्सर बहुत तेज़ी से extremes तक पहुँचते हैं और कुछ समय वहीं बने रहते हैं। ऐसे समय **बुनियादी trend विश्लेषण को सबसे ज़्यादा महत्व** मिलना चाहिए, और oscillators की भूमिका कम। **बाद में, जब trend परिपक्व होने लगे, oscillator को ज़्यादा वज़न दें।** (अध्याय 13 में दिखेगा कि Elliott Wave विश्लेषण की पाँचवीं और अंतिम wave की पुष्टि अक्सर मंदी वाले oscillator divergences से होती है।) कई गतिशील तेज़ी वाली चालें उन traders से छूट गईं जिन्होंने बड़े trend का signal देखा, पर खरीदने से पहले oscillators के oversold होने तक इंतज़ार करने का फ़ैसला किया।
+
+> **सारांश: किसी अहम चाल की शुरुआती अवस्थाओं में oscillator पर कम ध्यान दें, पर चाल के परिपक्व होने पर उसके signals पर बारीकी से ध्यान दें।**
+
+## Moving Average Convergence/Divergence (MACD)
+
+पिछले अध्याय में ऐसी oscillator तकनीक का ज़िक्र था जो 2 exponential moving averages इस्तेमाल करती है; यही वह है। **MACD** को **Gerald Appel** ने विकसित किया। इसे इतना उपयोगी बनाने वाली बात यह है कि यह पहले बताए गए कुछ oscillator सिद्धांतों को **dual moving average crossover** तरीके के साथ मिला देता है। आपको computer screen पर सिर्फ़ दो रेखाएँ दिखेंगी, हालाँकि गणना में तीन रेखाएँ इस्तेमाल होती हैं।
+
+- **तेज़ रेखा (MACD line):** closing prices के **दो exponentially smoothed moving averages का अंतर** (आम तौर पर पिछले **12 और 26** दिन या हफ़्ते)।
+- **धीमी रेखा (signal line):** आम तौर पर MACD रेखा का **9 अवधि का exponentially smoothed औसत**।
+
+Appel ने मूल रूप से buy signals के लिए संख्याओं का एक समूह और sell signals के लिए दूसरा सुझाया। पर ज़्यादातर traders **सभी मामलों में 12, 26 और 9 के default मान** इस्तेमाल करते हैं, daily और weekly मानों समेत।
+
+**असली buy और sell signals** तब बनते हैं जब दोनों रेखाएँ **एक-दूसरे को पार** करें:
+- तेज़ MACD रेखा का धीमी signal रेखा के **ऊपर** पार होना **buy signal**।
+- तेज़ रेखा का धीमी के **नीचे** पार होना **sell signal**।
+
+इस अर्थ में MACD **dual moving average crossover** तरीके जैसा है। पर MACD के मान **zero line के ऊपर और नीचे भी घटते-बढ़ते हैं**, और वहीं से यह oscillator जैसा दिखने लगता है।
+- **Overbought** स्थिति तब है जब रेखाएँ zero line से **बहुत ऊपर** हों।
+- **Oversold** स्थिति तब है जब रेखाएँ zero line से **बहुत नीचे** हों।
+- **सबसे अच्छे buy signals** तब बनते हैं जब prices zero line से **काफ़ी नीचे (oversold)** हों।
+- **Zero line के ऊपर और नीचे पार होना** buy और sell signals बनाने का एक और तरीका है, पहले बताई momentum तकनीक जैसा।
+
+**Divergence:** MACD रेखाओं और price रेखा के trend के बीच divergence बनता है।
+- **Negative (bearish) divergence:** MACD रेखाएँ zero line से काफ़ी ऊपर (overbought) हों और कमज़ोर होने लगें जबकि prices ऊँचे जाते रहें। यह अक्सर market top की चेतावनी है।
+- **Positive (bullish) divergence:** रेखाएँ zero line से काफ़ी नीचे (oversold) हों और price रेखा से **आगे** ऊपर चलने लगें। यह अक्सर market bottom का शुरुआती संकेत है।
+- MACD रेखाओं पर **सरल trendlines** खींचकर अहम trend बदलाव पहचाने जा सकते हैं।
+
+- [Figure 10.19a: Nasdaq Composite](charts/murphy-ch10-p253.png): MACD system दो रेखाएँ दिखाता है। तेज़ MACD रेखा धीमी signal रेखा को पार करे तो signal बनता है। तीर इस chart पर **पाँच trading signals** दिखाते हैं।
+- [Figure 10.19b](charts/murphy-ch10-p254.png): MACD रेखाएँ zero line के आसपास घटती-बढ़ती हैं, इसलिए इसमें oscillator की गुणवत्ता है। **सबसे अच्छे buy signals zero line के नीचे** बनते हैं, **सबसे अच्छे sell signals ऊपर से**। अक्टूबर में दिया गया negative divergence देखें (नीचे वाला तीर)।
+
+## MACD Histogram
+
+पहले दिखाया था कि दो moving average रेखाओं का अंतर plot करने वाला histogram कैसे बनता है। उसी तकनीक से दोनों **MACD रेखाओं को MACD histogram** में बदला जा सकता है। Histogram में **दोनों MACD रेखाओं के अंतर को दिखाती खड़ी bars** होती हैं। Histogram की अपनी **zero line** होती है। जब MACD रेखाएँ सकारात्मक संरेखण (तेज़ रेखा धीमी के ऊपर) में हों, तब histogram अपनी zero line के **ऊपर** है। Histogram का अपनी zero line के ऊपर और नीचे पार होना **असली MACD crossover buy और sell signals के साथ ही** होता है।
+
+**Histogram का असली मूल्य** यह देखने में है कि दोनों रेखाओं के बीच का **फैलाव चौड़ा हो रहा है या संकरा।**
+- Histogram अपनी zero line के **ऊपर** (धनात्मक) हो पर **zero line की ओर गिरने** लगे, तो **uptrend कमज़ोर हो रहा है।**
+- Histogram zero line के **नीचे** (ऋणात्मक) हो पर **ऊपर zero line की ओर चढ़ने** लगे, तो **downtrend अपना momentum खो रहा है।**
+- जब तक histogram अपनी zero line पार नहीं करता, कोई असली buy या sell signal नहीं मिलता। पर **histogram के turns पहले की चेतावनी** देते हैं कि मौजूदा trend momentum खो रहा है। Zero line की ओर histogram के turns **हमेशा असली crossover signals से पहले** आते हैं।
+- Histogram turns **मौजूदा positions से जल्दी निकलने के संकेत** पहचानने में सबसे उपयोगी हैं। **Histogram turns को प्रचलित trend के विरुद्ध नई positions शुरू करने का बहाना बनाना कहीं ज़्यादा ख़तरनाक है।**
+
+[Figure 10.20a: Nasdaq, MACD histogram](charts/murphy-ch10-p256.png): histogram दो MACD रेखाओं का अंतर plot करता है। Signals zero line crossings पर मिलते हैं। ध्यान दें कि histogram crossover signals से **पहले** मुड़ता है, जिससे trader को कुछ **अग्रिम चेतावनी** मिलती है।
+
+## Weeklies और Dailies को मिलाना
+
+सभी technical indicators की तरह **weekly charts के signals हमेशा daily charts के signals से ज़्यादा महत्वपूर्ण** होते हैं। दोनों को मिलाने का सबसे अच्छा तरीका:
+- **Weekly signals से market की दिशा तय करें** और **daily signals से entry और exit बिंदु बारीकी से तय करें।**
+- Daily signal का पालन **तभी** हो जब वह weekly signal से **सहमत** हो।
+- इस तरह weekly signals daily signals के लिए **trend filters** बन जाते हैं, जिससे daily signals से प्रचलित trend के विरुद्ध trade करने से बचाव होता है।
+- दो crossover systems जिनमें यह सिद्धांत ख़ासकर सही है: **MACD और Stochastics**।
+
+[Figure 10.20b: Nasdaq, weekly MACD histogram](charts/murphy-ch10-p257.png): MACD histogram weekly charts पर अच्छा चलता है। बीच की peak पर histogram sell signal (नीचे का तीर) से **10 हफ़्ते पहले** नीचे मुड़ा। दोनों upturns पर histogram buy signals (ऊपर के तीरों) से **2 और 4 हफ़्ते पहले** ऊपर मुड़ा।
+
+## Futures में Contrary Opinion का सिद्धांत
+
+Oscillator विश्लेषण **market extremes का अध्ययन** है। उन extremes को नापने के सबसे व्यापक रूप से अपनाए सिद्धांतों में से एक **Contrary Opinion** का सिद्धांत है। किताब की शुरुआत में बाज़ार विश्लेषण के दो प्रमुख दर्शन बताए गए थे: **fundamental और technical analysis।** Contrary Opinion को आम तौर पर technical analysis की श्रेणी में रखा जाता है, पर इसे **मनोवैज्ञानिक विश्लेषण** का रूप कहना ज़्यादा उपयुक्त है। यह market विश्लेषण में **तीसरा मनोवैज्ञानिक आयाम** जोड़ता है: विभिन्न वित्तीय markets के प्रतिभागियों में **तेज़ी या मंदी की भावना की डिग्री** तय करके।
+
+> **Contrary Opinion का सिद्धांत कहता है कि जब किसी भी बात पर विशाल बहुमत सहमत हो, तो वे आम तौर पर गलत होते हैं।**
+
+सच्चा contrarian इसलिए पहले यह पता लगाएगा कि **बहुमत क्या कर रहा है**, और फिर **उलटी दिशा में** काम करेगा।
+
+**इतिहास:** **Humphrey B. Neill**, जिन्हें contrary thinking का "dean" माना जाता है, ने 1954 की किताब *The Art of Contrary Thinking* में अपने सिद्धांत बताए। दस साल बाद, **1964** में **James H. Sibbet** ने Neill के सिद्धांतों को commodity futures trading पर लागू करना शुरू किया, **Market Vane** advisory service बनाकर, जिसमें **Bullish Consensus** आँकड़े शामिल हैं। हर हफ़्ते market letters का एक **सर्वे** commodity पेशेवरों में तेज़ी या मंदी की डिग्री तय करने के लिए होता है। सर्वे का उद्देश्य **market sentiment को ऐसे आँकड़ों में बदलना** है जिनका विश्लेषण और forecasting में उपयोग हो सके। तर्क: ज़्यादातर futures traders काफ़ी हद तक **market advisory services** से प्रभावित होते हैं। पेशेवर market letters के विचार देखकर trading जनता के रवैयों का **काफ़ी सटीक मापक** मिल सकता है।
+
+एक और service जो market sentiment का संकेत देती है: **"Consensus Index of Bullish Market Opinion"**, जो *Consensus National Commodity Futures Weekly* (Consensus, Inc., Kansas City) द्वारा प्रकाशित होता है। ये आँकड़े **हर शुक्रवार** छपते हैं और **75% को overbought और 25% को oversold** माप के रूप में इस्तेमाल करते हैं।
+
+### Bullish Consensus आँकड़ों की व्याख्या
+ज़्यादातर traders इन साप्ताहिक आँकड़ों के विश्लेषण के लिए काफ़ी सरल तरीका अपनाते हैं:
+- आँकड़े **75% से ऊपर** हों तो market को **overbought** माना जाता है, यानी **top पास हो सकता है।**
+- **25% से नीचे** की रीडिंग **oversold** की चेतावनी और **bottom की बढ़ी संभावना** मानी जाती है।
+
+### Contrary Opinion बची हुई खरीद या बिक्री की ताक़त नापता है
+एक व्यक्तिगत speculator का मामला लें। मान लें वह अपना newsletter पढ़कर मानने लगता है कि market काफ़ी ऊपर जाने वाला है। जितना ज़्यादा तेज़ी का forecast, उतनी आक्रामकता से वह market में उतरेगा। जब उस speculator का सारा पैसा उस market में लग चुका हो, तब वह **overbought** है, यानी **लगाने के लिए और पैसा नहीं**।
+
+इसे सभी market प्रतिभागियों पर फैलाएँ: अगर **80-90% market traders** किसी market में तेज़ी वाले हैं, तो माना जाता है कि वे अपनी market positions ले चुके हैं। तब market को ऊपर धकेलने के लिए **कौन बचा है?** यह Contrary Opinion को समझने की एक कुंजी है। अगर market traders की भारी भावना बाज़ार के एक तरफ़ है, तो वर्तमान trend जारी रखने के लिए **पर्याप्त खरीद या बिक्री दबाव बचा ही नहीं।**
+
+### Contrary Opinion मज़बूत और कमज़ोर हाथों की तुलना करता है
+इस दर्शन की दूसरी विशेषता **strong hands बनाम weak hands** की तुलना कर पाना है। **Futures trading एक zero sum game है:** हर long के लिए एक short भी है। अगर **80% traders long** हैं, तो बाक़ी **20%** (जो short positions रखते हैं) को इतना अच्छी तरह पूँजीकृत होना चाहिए कि बाक़ी 80% की longs को संभाल सकें। इसलिए shorts के पास longs से **बहुत बड़ी positions** होनी चाहिए (इस मामले में 4 के बदले 1)।
+
+इसका मतलब यह भी है कि shorts **अच्छी तरह पूँजीकृत** होंगे और **strong hands** माने जाते हैं। वे 80%, जिनमें से हर trader की position बहुत छोटी है, **weak hands** हैं, जिन्हें price में किसी भी अचानक turn पर अपनी longs बेचकर निकलना पड़ेगा।
+
+### Bullish Consensus के कुछ और बिंदु
+- **सामान्य या संतुलन बिंदु 55%** है। यह आम जनता की **तेज़ी की ओर बनी पूर्वधारणा (bullish bias)** की गुंजाइश देता है। ऊपरी चरम **90%** और निचला चरम **20%** माना जाता है। यहाँ भी आँकड़े तेज़ी के bias के लिए थोड़े ऊपर खिसका दिए गए हैं।
+- **Contrarian position** आम तौर पर तब ली जा सकती है जब bullish consensus के आँकड़े **90% से ऊपर या 20% से नीचे** हों। **75% से ऊपर या 25% से नीचे** की रीडिंग भी चेतावनी क्षेत्र मानी जाती हैं और बताती हैं कि turn पास हो सकता है। फिर भी आम तौर पर सलाह है कि trend के ख़िलाफ़ कदम उठाने से पहले **आँकड़ों के trend में बदलाव का इंतज़ार** करें। Bullish Consensus आँकड़ों में बदलाव, ख़ासकर किसी ख़तरे के क्षेत्र से, पर बारीकी से नज़र रखनी चाहिए।
+
+### Open Interest का महत्व (Futures)
+Bullish Consensus आँकड़ों के इस्तेमाल में open interest की भी भूमिका है। आम तौर पर **open interest जितना ज़्यादा हो, contrarian positions के मुनाफ़े वाली होने की संभावना उतनी बेहतर।** पर **जब तक open interest अब भी बढ़ रहा हो तब तक contrarian position नहीं लेनी चाहिए**। Open interest का लगातार बढ़ना मौजूदा trend के जारी रहने की संभावना बढ़ाता है। कार्रवाई से पहले **open interest के सपाट होने या घटने** का इंतज़ार करें।
+
+**Commitments of Traders Report** का अध्ययन करें, यह पक्का करने के लिए कि **hedgers के पास open interest का 50% से कम हो।** Contrary Opinion तब बेहतर काम करता है जब ज़्यादातर open interest **speculators** के पास हो (जिन्हें कमज़ोर हाथ माना जाता है)। **बड़े hedging हितों के विरुद्ध trade करना उचित नहीं है।**
+
+### Fundamental ख़बर पर market की प्रतिक्रिया देखें
+Fundamental ख़बरों पर market की प्रतिक्रिया पर बहुत बारीकी से नज़र रखें।
+- **Overbought क्षेत्र में तेज़ी की ख़बर पर prices का प्रतिक्रिया न देना** स्पष्ट चेतावनी है कि turn पास हो सकता है। पहली बुरी ख़बर आम तौर पर prices को तेज़ी से उलटी दिशा में धकेलने के लिए काफ़ी है।
+- इसी तरह **oversold क्षेत्र (25% से नीचे) में मंदी की ख़बर पर prices का प्रतिक्रिया न देना** चेतावनी है कि सारी बुरी ख़बर मौजूदा निचले price में **पूरी तरह discount** हो चुकी है। कोई भी तेज़ी की ख़बर prices को ऊपर धकेलेगी।
+
+### Contrarian विचार को दूसरे Technical औज़ारों के साथ मिलाएँ
+सामान्य नियम: **consensus आँकड़ों के trend की दिशा में trade करें जब तक कोई चरम न आ जाए**, तब आँकड़ों पर trend में बदलाव के संकेत के लिए नज़र रखें। यह कहने की ज़रूरत नहीं कि **मानक technical विश्लेषण औज़ार** इन अहम क्षणों में market turns पहचानने में मदद कर सकते हैं और करने चाहिए। **Support या resistance स्तरों का टूटना, trendlines, या moving averages** से पुष्टि हो सकती है कि trend वास्तव में पलट रहा है। **Oscillator charts पर divergences** ख़ासकर तब उपयोगी हैं जब Bullish Consensus आँकड़े overbought या oversold हों।
+
+## Investor Sentiment Readings
+
+हर weekend *Barron's* के Market Laboratory section में **"Investor Sentiment Readings"** शीर्षक के नीचे आँकड़ों का एक समूह आता है। उस जगह में stock market में तेज़ी और मंदी की डिग्री नापने के लिए **चार अलग investor polls** शामिल हैं। आँकड़े ताज़ा हफ़्ते के और तुलना के लिए दो और तीन हफ़्ते पहले के दिए होते हैं। किताब में एक नमूना है कि ताज़ा हफ़्ते के आँकड़े कैसे दिख सकते हैं (ये आँकड़े **contrary indicators** हैं: **बहुत ज़्यादा तेज़ी बुरी है, बहुत ज़्यादा मंदी अच्छी है**):
+
+| Poll | रीडिंग |
+|---|---|
+| **Investor's Intelligence:** Bulls | 48% |
+| Bears | 27% |
+| Correction | 24% |
+| **Consensus Index:** Bullish Opinion | 77% |
+| **AAII Index** (American Association of Individual Investors): Bullish | 53% |
+| Bearish | 13% |
+| Neutral | 34% |
+| **Market Vane:** Bullish Consensus | 66% |
+
+[Barron's नमूने की तालिका](charts/murphy-ch10-p262.png)
+
+## Investors Intelligence Numbers
+
+**Investors Intelligence** (New Rochelle, NY) investment advisors का **साप्ताहिक सर्वे** करती है और **तीन आँकड़े** बनाती है:
+1. वे advisors जो **bullish** हैं (प्रतिशत),
+2. जो **bearish** हैं,
+3. जो **market correction** की उम्मीद कर रहे हैं (यह आँकड़ा उन advisors को दिखाता है जो तेज़ी वाले हैं पर छोटी अवधि की कमज़ोरी की उम्मीद करते हैं)।
+
+- **55% से ऊपर की bullish रीडिंग** बहुत ज़्यादा आशावाद की चेतावनी है और market के लिए **संभावित रूप से नकारात्मक** है।
+- **35% से नीचे की bullish रीडिंग** बहुत ज़्यादा निराशावाद दिखाती है और market के लिए **सकारात्मक** मानी जाती है।
+
+Investors Intelligence हर हफ़्ते ऐसे आँकड़े भी छापती है जो नापते हैं कि कितने stocks अपने **10 और 30 week moving averages के ऊपर** हैं। इन आँकड़ों को भी contrary ढंग से इस्तेमाल किया जा सकता है:
+- **70% से ऊपर** की रीडिंग **overbought** stock market सुझाती हैं।
+- **30% से नीचे** की रीडिंग **oversold** market सुझाती हैं।
+- **10 week** की रीडिंग छोटी से मध्यम अवधि के market turns नापने में उपयोगी है। **30 week** के आँकड़े **बड़े market turns** नापने में ज़्यादा उपयोगी हैं।
+- **Trend में संभावित बदलाव का असली signal** तब होता है जब आँकड़े **वापस 30 के ऊपर चढ़ें या वापस 70 के नीचे गिरें।**

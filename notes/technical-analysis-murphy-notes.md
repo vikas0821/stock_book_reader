@@ -107,3 +107,17 @@
 - फ़ायदा: profits run, losses cut का अनुशासन। नुकसान: sideways market (1/3 से 1/2 समय) में बहुत ख़राब; ADX (अध्याय 15) से trending है या नहीं; oscillators विकल्प।
 - 4 Week Rule (Donchian): 4 हफ़्ते के high के ऊपर खरीद, low के नीचे बिक्री; एक-दो हफ़्ते की अवधि exit/filter; 1, 2, 4, 8 हफ़्ते (harmonics); price channels; Lukac के शोध में channel breakout सबसे ऊपर।
 - Optimization Holy Grail नहीं; कुछ markets में ही करें; out-of-sample test। Adaptive Moving Average (Kaufman): Efficiency Ratio से गति बदलता है।
+
+
+## अध्याय 10: Oscillators and Contrary Opinion
+- Oscillator = trendless (sideways) market का औज़ार, और trending market में overbought/oversold और momentum-खोने की चेतावनी। यह secondary indicator है, trend के अधीन।
+- तीन उपयोग: (1) ऊपरी/निचले चरम पर overbought-oversold, (2) चरम पर oscillator और price का divergence (गंभीर चेतावनी), (3) zero/मध्य रेखा का पार होना (trend की दिशा में)।
+- Momentum: M = V − Vx (10 day आम); चढ़ाई-उतराई की गति नापता है, price से पहले मुड़ता है (leading)। ROC = 100 × V/Vx; मध्य रेखा 100।
+- दो moving averages का अंतर (histogram): signal से पहले मुड़ता है; uptrend में छोटा औसत लंबे तक लौटे तो आदर्श खरीद क्षेत्र।
+- CCI (Lambert): 20 day, ±100; RSI (Wilder): 100 − 100/(1+RS), 14 day, 70/30 (bull में 80, bear में 20), failure swings और divergence सबसे अहम; 50 स्तर support/resistance।
+- Stochastics (George Lane): %K = 100×(C−L14)/(H14−L14), %D = %K का 3 अवधि औसत; 80/20; D का divergence + K का D को पार करना = signal; slow stochastics ज़्यादा भरोसेमंद। Williams %R उसी विचार का उल्टा रूप।
+- अवधि cycle से जुड़ी (cycle का आधा): 10 day momentum और 14 day RSI 28-day cycle का आधा।
+- ज़रूरी: पहली बार overbought/oversold महज़ चेतावनी है, दूसरी चाल देखें; मज़बूत trend में oscillator लंबे समय चरम पर रहता है; trend के विरुद्ध trade न करें; नए trend की शुरुआत में oscillator को कम, परिपक्व होने पर ज़्यादा महत्व दें।
+- MACD (Gerald Appel): 12 और 26 के exponential औसत का अंतर + 9 की signal line; crossover = signal; zero से नीचे बेहतर buy, ऊपर से बेहतर sell; MACD histogram signal से पहले मुड़ता है। Weekly signal दिशा तय करे, daily timing।
+- Contrary Opinion (Neill 1954, Sibbet 1964): बहुमत आम तौर पर गलत; Bullish Consensus 75%/25% चेतावनी, 90%/20% चरम, 55% सामान्य; strong vs weak hands; open interest के बढ़ते रहने पर contrarian न बनें; COT में hedgers 50% से कम; ख़बर पर market की प्रतिक्रिया देखें।
+- Investor sentiment: Investors Intelligence में bulls 55% से ऊपर चेतावनी, 35% से नीचे सकारात्मक; 10/30 week औसत के ऊपर stocks 70% से ऊपर overbought, 30% से नीचे oversold।
